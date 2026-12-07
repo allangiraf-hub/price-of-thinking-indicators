@@ -1,6 +1,6 @@
 # AI boom indicators
 
-*Last refresh: 2026-11-30*
+*Last refresh: 2026-12-07*
 
 Four falsifiable indicators of whether the AI investment boom is being
 financed in a way that can absorb disappointment. Companion to chapter 9
@@ -39,8 +39,8 @@ automatically; every number traceable to a public primary source.
 
 *Source: FRED, Federal Reserve Bank of St. Louis, series Y033RC1Q027SBEA.*
 
-**Spending on communication construction stood 40% above its 2019 level in September 2026.** Total construction spending, communication, millions of dollars, seasonally adjusted annual rate.
+**Spending on communication construction stood 37% above its 2019 level in October 2026.** Total construction spending, communication, millions of dollars, seasonally adjusted annual rate.
 
-![Line chart of Total construction spending: communication ($mn, SAAR) since 2015. Spending on communication construction stood 40% above its 2019 level in September 2026.](docs/charts/fred_TLCOMCONS.png)
+![Line chart of Total construction spending: communication ($mn, SAAR) since 2015. Spending on communication construction stood 37% above its 2019 level in October 2026.](docs/charts/fred_TLCOMCONS.png)
 
 *Source: FRED, Federal Reserve Bank of St. Louis, series TLCOMCONS.*
