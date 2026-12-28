@@ -13,9 +13,9 @@ automatically; every number traceable to a public primary source.
 
 ![Bar chart of annual capex of five hyperscalers from 2019, with the one year of estimated AI revenue drawn narrower in front. In 2025, hyperscaler capex ran at 6.3 times estimated AI revenue.](docs/charts/capex_vs_revenue.png)
 
-*Source: SEC EDGAR XBRL company facts (Microsoft, Alphabet, Amazon, Meta, Oracle; payments for property, plant and equipment); AI revenue is a single curated estimate, Derek Thompson, 2025.*
+*Source: SEC EDGAR XBRL company facts (Microsoft, Alphabet, Amazon, Meta, Oracle; payments for property, plant and equipment); AI revenue is a single curated estimate, Derek Thompson, 2025. The latest year covers only the companies that have reported it.*
 
-**Amazon shortened its server life from 6 to 5 years; the others hold at 5.5 years or more.** Disclosed useful life of servers in the latest Form 10-K, years; green marks a shortened life.
+**Amazon shortened its server life from 6 to 5 years; the others hold at 5.5 years or more.** Disclosed useful life of servers in the latest Form 10-K, years; orange marks a shortened life.
 
 ![Horizontal bars of disclosed server life by company. Amazon shortened its server life from 6 to 5 years; the others hold at 5.5 years or more.](docs/charts/depreciation.png)
 
@@ -33,9 +33,9 @@ automatically; every number traceable to a public primary source.
 
 *Source: vast.ai public marketplace. Offers for the newest chips are few and some weeks have none, so a line stops where no offers were listed.*
 
-**Real investment in information-processing equipment stood 65% above its 2019 level in Q3 2026.** Real private fixed investment, information processing equipment, chained dollars, billions, seasonally adjusted annual rate.
+**Real investment in information-processing equipment stood 66% above its 2019 level in Q3 2026.** Real private fixed investment, information processing equipment, chained dollars, billions, seasonally adjusted annual rate.
 
-![Line chart of Real private fixed investment: information processing equipment (chained $bn, SAAR) since 2015. Real investment in information-processing equipment stood 65% above its 2019 level in Q3 2026.](docs/charts/fred_Y033RC1Q027SBEA.png)
+![Line chart of Real private fixed investment: information processing equipment (chained $bn, SAAR) since 2015. Real investment in information-processing equipment stood 66% above its 2019 level in Q3 2026.](docs/charts/fred_Y033RC1Q027SBEA.png)
 
 *Source: FRED, Federal Reserve Bank of St. Louis, series Y033RC1Q027SBEA.*
 
