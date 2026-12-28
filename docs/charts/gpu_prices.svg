@@ -211,7 +211,7 @@ L 334.955194 220.520835
 L 347.780821 220.528982 
 L 360.606448 220.528982 
 L 375.264308 209.090457 
-L 399.083329 220.528982 
+L 399.083329 220.512688 
 " clip-path="url(#p77e1ffbb11)" style="fill: none; stroke: #666a6d; stroke-opacity: 0.55; stroke-width: 1.05; stroke-linecap: round"/>
    </g>
    <g id="line2d_21">
@@ -222,7 +222,6 @@ L 52.7914 146.378169
 L 65.617027 124.218062 
 L 91.268281 146.484081 
 L 104.093908 146.532964 
-L 399.083329 89.605115 
 " clip-path="url(#p77e1ffbb11)" style="fill: none; stroke: #141414; stroke-width: 1.5; stroke-linecap: round"/>
    </g>
    <g id="line2d_22">
@@ -249,16 +248,16 @@ L 78.442654 23.22256
 " clip-path="url(#p77e1ffbb11)" style="fill: none; stroke: #ee7a3c; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
    <g id="text_14">
-    <text style="font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="405.083329" y="223.246268" transform="rotate(-0 405.083329 223.246268)">RTX 4090</text>
+    <text style="font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="405.083329" y="223.229973" transform="rotate(-0 405.083329 223.229973)">RTX 4090</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="340.955194" y="210.104979" transform="rotate(-0 340.955194 210.104979)">A100 SXM4</text>
+    <text style="font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="340.955194" y="210.088685" transform="rotate(-0 340.955194 210.088685)">A100 SXM4</text>
    </g>
    <g id="text_16">
     <text style="font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="97.268281" y="168.371488" transform="rotate(-0 97.268281 168.371488)">H100 SXM</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="405.083329" y="92.3224" transform="rotate(-0 405.083329 92.3224)">H200</text>
+    <text style="font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="110.093908" y="149.250249" transform="rotate(-0 110.093908 149.250249)">H200</text>
    </g>
    <g id="text_18">
     <text style="font-weight: 700; font-size: 10.5px; font-family: 'Forma DJR Text', 'Helvetica', 'Arial', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #141414" x="84.442654" y="25.939845" transform="rotate(-0 84.442654 25.939845)">B200</text>
