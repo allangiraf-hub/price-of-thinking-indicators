@@ -7,9 +7,9 @@ financed in a way that can absorb disappointment. Companion to chapter 9 of
 
 **Dashboard:** https://indicators.priceofthinking.com/
 (auto-refreshed weekly by GitHub Actions; every number traceable to a
-public primary source). Set in the Codex design (v4.3) of The Price of
-Thinking, with the fonts served by priceofthinking.com; charts use the vendored
-Codex chart theme in `src/potindicators/chart_theme/`.
+public primary source). The page uses the Plain design of The Price of Thinking
+(Dec 2026): styles in `src/potindicators/static/plain.css`, chart style in
+`src/potindicators/style.py`, fonts served by priceofthinking.com.
 
 ## The four indicators
 
@@ -26,7 +26,7 @@ construction) frame the macro picture.
 ## Method notes
 
 - **No API keys.** EDGAR requires only a User-Agent header; FRED is read via
-  the public `fredgraph.csv` endpoint; vast.ai's marketplace is public.
+  the public `fredgraph.csv` endpoint (with a saved copy in `data/fred/` for the days it refuses); vast.ai's marketplace is public.
 - **Cash-flow XBRL values are year-to-date**; quarterly figures are derived
   by differencing within the fiscal year (`edgar.quarterly_values`).
 - **Companies differ in tagging** (Amazon books capex under

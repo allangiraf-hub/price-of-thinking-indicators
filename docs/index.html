@@ -1,278 +1,1833 @@
-<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e8e5de" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1d21" media="(prefers-color-scheme: dark)">
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>AI boom indicators — The Price of Thinking</title>
-<link rel="preconnect" href="https://priceofthinking.com" crossorigin>
-<link rel="preload" href="https://priceofthinking.com/fonts/TiemposText-VF-Roman.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="https://priceofthinking.com/fonts/TiemposHeadline-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Four indicators of whether the AI investment boom is being financed in a way that can absorb disappointment.">
+<meta name="author" content="Allan Pedersen">
+<link rel="canonical" href="https://indicators.priceofthinking.com/">
+<meta property="og:title" content="AI boom indicators">
+<meta property="og:description" content="Four indicators of whether the AI investment boom is being financed in a way that can absorb disappointment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://indicators.priceofthinking.com/">
+<meta property="og:image" content="https://priceofthinking.com/images/og.png">
+<meta property="og:site_name" content="The Price of Thinking">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="https://priceofthinking.com/img/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="https://priceofthinking.com/img/favicon.svg">
 <link rel="preload" href="https://priceofthinking.com/fonts/FormaDJR-VF.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family:"Tiempos Text"; src:url("https://priceofthinking.com/fonts/TiemposText-VF-Roman.woff2") format("woff2-variations"), url("https://priceofthinking.com/fonts/TiemposText-VF-Roman.woff2") format("woff2"); font-weight:400 700; font-style:normal; font-display:swap; }
-@font-face { font-family:"Tiempos Text"; src:url("https://priceofthinking.com/fonts/TiemposText-VF-Italic.woff2") format("woff2-variations"), url("https://priceofthinking.com/fonts/TiemposText-VF-Italic.woff2") format("woff2"); font-weight:400 700; font-style:italic; font-display:swap; }
-@font-face { font-family:"Tiempos Headline"; src:url("https://priceofthinking.com/fonts/TiemposHeadline-Medium.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
-@font-face { font-family:"Forma DJR"; src:url("https://priceofthinking.com/fonts/FormaDJR-VF.woff2") format("woff2-variations"), url("https://priceofthinking.com/fonts/FormaDJR-VF.woff2") format("woff2"); font-weight:300 700; font-style:normal; font-display:swap; }
-@font-face { font-family:"Forma DJR Mono"; src:url("https://priceofthinking.com/fonts/FormaDJRMono-VF.woff2") format("woff2-variations"), url("https://priceofthinking.com/fonts/FormaDJRMono-VF.woff2") format("woff2"); font-weight:300 700; font-style:normal; font-display:swap; }
+/* The Plain design of priceofthinking.com (Dec 2026), cut down for the dashboards.
+   Source: themes/plain/assets/css/plain.css in the personal-site repo. Fonts load from the book's site. */
+@font-face { font-family: "Tiempos Text"; src: url("https://priceofthinking.com/fonts/TiemposText-VF-Roman.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tiempos Text"; src: url("https://priceofthinking.com/fonts/TiemposText-VF-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Forma DJR"; src: url("https://priceofthinking.com/fonts/FormaDJR-VF.woff2") format("woff2"); font-weight: 275 900; font-display: swap; }
 
 :root {
-  color-scheme: light dark;
-  --stone:#e8e5de; --ink:#26292e; --slate:#4f535a;
-  --bg:#e8e5de; --inset:#dfdcd4; --fg-1:#26292e; --fg-2:#4f535a;
-  --rule:#bdbcb7; --rule-strong:#26292e; --link-rule:#4f535a; --border:#7d7e7d;
-  --plate:#f1efe9;
-  --block-bg:#26292e; --block-fg-1:#e8e5de; --block-fg-2:#c9c7c2; --block-rule:#515255;
-  --tile-1x:url("assets/vine-stone.png"); --tile-2x:url("assets/vine-stone@2x.png");
-  --text:"Tiempos Text", Charter, "Iowan Old Style", Georgia, serif;
-  --display:"Tiempos Headline", Charter, Georgia, serif;
-  --sans:"Forma DJR", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono:"Forma DJR Mono", "SF Mono", Menlo, Consolas, monospace;
-  --margin:2rem;
-  --body-size:1.25rem; --body-lead:2rem; --para:1rem;
+  --ink: #141414;
+  --page: #ffffff;
+  --paper: #dedfdb;
+  --book: #ee7a3c;
+  --essay: #eeefed;
+  --sans: "Forma DJR", Helvetica, Arial, sans-serif;
+  --serif: "Tiempos Text", Georgia, "Times New Roman", serif;
+  --side: clamp(1.25rem, 5vw, 4rem);
+  --measure: 40rem;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#1b1d21; --inset:#24262b; --fg-1:#e8e5de; --fg-2:#a09f9c;
-    --rule:#48494b; --rule-strong:#e8e5de; --link-rule:#a09f9c; --border:#828180;
-    --block-bg:#e8e5de; --block-fg-1:#26292e; --block-fg-2:#4b4f56; --block-rule:#bdbcb7;
-    --tile-1x:url("assets/vine-ink.png"); --tile-2x:url("assets/vine-ink@2x.png");
-  }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5rem var(--sans); }
+h1, h2, h3, p, ul, ol, figure, pre, dl, dd { margin: 0; }
+ul, ol { padding: 0; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+img, svg { max-width: 100%; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 0; top: 0; padding: .75rem 1rem; background: var(--ink); color: var(--page); transform: translateY(-110%); }
+.skip:focus { transform: none; }
+main { flex: 1 0 auto; display: flex; flex-direction: column; }
+
+.is-paper { background-color: var(--paper); }
+.is-book { background-color: var(--book); }
+.is-essay { background-color: var(--essay); }
+
+/* Top line of an index page */
+.top { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: 2rem var(--side); }
+.top__name { font-size: inherit; line-height: inherit; font-weight: 650; text-decoration: none; }
+.top__line { flex: 999 1 16rem; }
+.top__links { display: flex; gap: 1.5rem; }
+.top a { text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+
+/* The list */
+.field { padding: .875rem var(--side); }
+.field:last-child { padding-bottom: 2.5rem; }
+main > .field:last-child { flex: 1 0 auto; }
+main > .next:last-child { flex: none; padding-bottom: .875rem; }
+.rows { list-style: none; }
+.row { display: flex; align-items: baseline; gap: 1.25rem; padding: .4375rem 0; text-decoration: none; }
+.row:hover .row__t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.row__n { flex: 0 0 1.75rem; }
+.row__next { flex: 0 0 2.75rem; }
+.row__t { flex: 1 1 0; font-size: clamp(1.125rem, 1.9vw, 1.5rem); line-height: 1.75rem; font-weight: 450; text-wrap: balance; }
+.row__k { flex: 0 0 clamp(5.125rem, 12vw, 9.375rem); }
+.row__y { flex: 0 0 2.75rem; text-align: right; }
+.row__m { flex: 0 0 3.5rem; text-align: right; }
+.dot { display: inline-block; width: .625rem; height: .625rem; border-radius: 50%; background: var(--ink); margin-left: .375rem; }
+
+/* Text */
+.text { padding: 3.5rem var(--side); font: 400 1.25rem/2rem var(--serif); }
+.text > *, .refs > *, .endmatter > * { max-width: var(--measure); }
+.text p, .text ul, .text ol, .text blockquote, .text pre { margin: 0 0 1.5rem; }
+.text > :first-child, .text > :first-child > :first-child { margin-top: 0; }
+.text > :last-child { margin-bottom: 0; }
+.text h2 { margin: 3rem 0 1rem; font: 600 1.5rem/1.875rem var(--sans); letter-spacing: -.005em; text-wrap: balance; }
+.text h3 { margin: 2.25rem 0 .75rem; font: 600 1.1875rem/1.625rem var(--sans); }
+.text h4 { margin: 1.5rem 0 .5rem; font: 600 1.0625rem/1.5rem var(--sans); }
+.text strong { font-weight: 600; }
+.text ul { padding-left: 1.25rem; }
+.text ol { padding-left: 1.75rem; }
+.text li { margin-bottom: .625rem; }
+.text li > p { margin-bottom: .625rem; }
+.text blockquote { padding-left: 1.5rem; }
+.text hr { height: 0; margin: 2.5rem 0; border: 0; }
+.text code, .text pre { font: 400 .9375rem/1.5rem ui-monospace, Menlo, monospace; }
+.text pre { overflow-x: auto; }
+.text a { overflow-wrap: break-word; }
+.note { display: block; margin: .75rem 0; padding: 1rem 1.25rem; background: var(--essay); font-size: 1.0625rem; line-height: 1.625rem; }
+.note b { font: 600 1rem/1.5rem var(--sans); display: block; }
+
+/* Figures and tables: may run wider than the text */
+.text .fig { margin: 2.5rem 0 3rem; }
+.text .fig--wide { max-width: 56rem; }
+.fig svg, .fig img { display: block; width: 100%; height: auto; }
+.fig__plate[data-small-type] { overflow-x: auto; }
+.fig__plate[data-small-type] svg { min-width: var(--fig-minw); }
+.table-wrap, .fig__plate[data-small-type] { background: linear-gradient(to right, var(--page) 30%, transparent) 0 0 / 2.5rem 100%, linear-gradient(to left, var(--page) 30%, transparent) 100% 0 / 2.5rem 100%, linear-gradient(to right, rgb(20 20 20 / .22), transparent) 0 0 / .75rem 100%, linear-gradient(to left, rgb(20 20 20 / .22), transparent) 100% 0 / .75rem 100%; background-repeat: no-repeat; background-attachment: local, local, scroll, scroll; }
+.fig figcaption { max-width: var(--measure); margin-top: 1rem; font: 400 1rem/1.5rem var(--sans); }
+.fig__title { margin-bottom: 1rem; font: 600 1.1875rem/1.625rem var(--sans); }
+.fig__title .label { display: block; font-weight: 400; font-size: 1rem; }
+.text .table-wrap { max-width: 64rem; margin: 2rem 0 2.5rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: 400 1rem/1.5rem var(--sans); }
+th, td { padding: .625rem 2rem .625rem 0; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+th:last-child, td:last-child { padding-right: 0; }
+
+@media (max-width: 37.5rem) {
+  .row__y { display: none; }
+  .text .fig { margin-inline: -.75rem; }
+  .fig figcaption { padding-inline: .75rem; }
+  .fig--scroll::before { content: "Scroll the figure sideways"; display: block; padding: 0 .75rem .75rem; font: 400 1rem/1.5rem var(--sans); }
+  .stack table, .stack tbody, .stack tr, .stack td { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); }
+  .stack td { padding: 0 0 .5rem; }
+  .stack td:first-child { font-weight: 600; }
+  .stack tr { padding: 1rem 0; }
 }
-@media (max-width: 979px) { :root { --body-size:1.1875rem; --body-lead:1.875rem; } }
-@media (max-width: 600px) { :root { --margin:1.25rem; --body-size:1.125rem; --body-lead:1.8125rem; --para:.875rem; } }
-
-* { box-sizing:border-box; }
-html { -webkit-text-size-adjust:100%; }
-body { margin:0; background:var(--bg); color:var(--fg-1); font-family:var(--text);
-       font-size:var(--body-size); line-height:var(--body-lead); font-optical-sizing:auto;
-       hyphens:auto; text-wrap:pretty; }
-.wrap { max-width:calc(560px + 2 * var(--margin)); margin:0 auto; padding:0 var(--margin); }
-p { margin:0 0 var(--para); }
-a { color:inherit; text-decoration:underline; text-decoration-thickness:1px;
-    text-underline-offset:.2em; text-decoration-color:var(--link-rule); }
-a:hover, a:focus-visible { text-decoration-color:currentColor; }
-:focus-visible { outline:2px solid var(--fg-1); outline-offset:2px; }
-.band :focus-visible { outline-color:var(--block-fg-1); }
-em { font-style:italic; }
-code, .mono { font-family:var(--mono); font-size:.9em; }
-.skip { position:absolute; left:var(--margin); top:.5rem; z-index:30; padding:.5rem .75rem;
-        background:var(--fg-1); color:var(--bg); font:500 .8125rem/1.2 var(--sans);
-        transform:translateY(-200%); }
-.skip:focus { transform:none; }
-
-/* labels, numbers, captions: Forma, lining tabular */
-.label, .meta, .num, th, td, summary, .fig-no, .src, .measure, .reading, .head, .kicker {
-  font-family:var(--sans); font-variant-numeric:lining-nums tabular-nums; hyphens:manual; }
-.label, .kicker { font-size:.75rem; line-height:1rem; font-weight:500; letter-spacing:.08em;
-                  text-transform:uppercase; color:var(--fg-2); }
-.meta { font-size:.8125rem; line-height:1.1875rem; color:var(--fg-2); }
-
-/* head: seal + name wordmark, page label, link back to the book */
-.head { border-bottom:1px solid var(--rule-strong); }
-.head .wrap { display:flex; align-items:center; justify-content:space-between; gap:.5rem 1.25rem;
-              flex-wrap:wrap; min-height:3rem; padding-top:.5rem; padding-bottom:.5rem; }
-.brand { display:flex; align-items:center; gap:.75rem; color:var(--fg-1); text-decoration:none; }
-.brand .seal { width:28px; height:26px; flex:none; }
-.brand .name { height:.75rem; width:auto; }
-.head nav { display:flex; align-items:center; gap:1.25rem; font-size:.8125rem; line-height:1.1875rem;
-            letter-spacing:.06em; text-transform:uppercase; font-weight:500; }
-.head nav .here { color:var(--fg-1); border-bottom:1px solid var(--fg-1); }
-.head nav a { color:var(--fg-2); text-decoration:none; padding:.5rem 0; }
-.head nav a:hover, .head nav a:focus-visible { color:var(--fg-1); }
-@media (max-width:600px) { .brand .seal { width:22px; height:20px; } .head .wrap { min-height:2.75rem; } }
-
-/* opener band: ink block carrying the vine tile at 17 % */
-.band { background-color:var(--block-bg); color:var(--block-fg-1);
-        background-image:var(--tile-1x);
-        background-image:-webkit-image-set(var(--tile-1x) 1x, var(--tile-2x) 2x);
-        background-image:image-set(var(--tile-1x) 1x, var(--tile-2x) 2x);
-        background-size:144px 144px; }
-.band .wrap { padding-top:2.25rem; padding-bottom:2rem; min-height:14rem; display:flex;
-              flex-direction:column; justify-content:flex-end; }
-.band .label { color:var(--block-fg-2); margin:0 0 1rem; }
-.band a { text-decoration-color:var(--block-fg-2); }
-.band h1 { font-family:var(--display); font-weight:500; font-size:clamp(1.75rem, 3.2vw, 2.5rem);
-           line-height:1.06; letter-spacing:-.015em; margin:0 0 1rem; hyphens:manual; text-wrap:balance; }
-.band .standfirst { font-size:1.125rem; line-height:1.75rem; color:var(--block-fg-1); margin:0; }
-
-main { padding-top:2rem; padding-bottom:3rem; }
-.stamp { margin:0 0 1.5rem; }
-
-/* headline readings */
-.readings { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 2rem; margin:2rem 0 3rem; }
-.reading { border-top:1px solid var(--rule-strong); padding:.75rem 0 1.25rem; }
-.reading .num { display:block; font-size:1.75rem; line-height:2rem; font-weight:500; letter-spacing:-.01em; }
-.reading .meta { display:block; margin-top:.25rem; }
-@media (max-width:420px) { .readings { grid-template-columns:1fr; } }
-
-/* sections */
-section.ind { margin:3.5rem 0 0; }
-.kicker { display:block; margin:0 0 .5rem; }
-h2 { font-family:var(--display); font-weight:500; font-size:1.625rem; line-height:2rem;
-     letter-spacing:-.005em; margin:0 0 1rem; hyphens:manual; text-wrap:balance; }
-h3.small { font:500 .75rem/1rem var(--sans); letter-spacing:.08em; text-transform:uppercase;
-           color:var(--fg-2); margin:0 0 .25rem; }
-@media (max-width:600px) { h2 { font-size:1.4375rem; line-height:1.8125rem; } .kicker { font-size:.6875rem; } }
-
-/* plates */
-figure.plate { margin:2rem 0; padding:0; }
-.plate .top { border-top:1px solid var(--rule-strong); padding-top:.75rem; }
-.fig-no { display:block; font-size:.8125rem; line-height:1.1875rem; font-weight:700; color:var(--fg-1); }
-.fig-title { font-family:var(--display); font-weight:500; font-size:1.375rem; line-height:1.75rem;
-             margin:.125rem 0 .5rem; hyphens:manual; text-wrap:balance; }
-.measure { font-size:.8125rem; line-height:1.1875rem; color:var(--fg-2); margin:0 0 .75rem; }
-.plate .art { background:var(--plate); border-bottom:1px solid var(--rule); }
-.plate img { display:block; width:100%; height:auto; }
-.src { font-size:.8125rem; line-height:1.1875rem; color:var(--fg-2); margin:.625rem 0 0; max-width:45em; }
-.src b { font-weight:500; color:var(--fg-1); }
-
-/* tables */
-details.data { margin:1rem 0 0; }
-summary { font-size:.75rem; line-height:1rem; font-weight:500; letter-spacing:.08em;
-          text-transform:uppercase; color:var(--fg-2); cursor:pointer; padding:.5rem 0; }
-summary:hover { color:var(--fg-1); }
-.tablewrap { overflow-x:auto; margin:.25rem 0 0; }
-table { border-collapse:collapse; width:100%; font-size:.8125rem; line-height:1.1875rem; }
-th { font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; font-weight:500;
-     color:var(--fg-2); text-align:left; padding:.375rem .75rem .375rem 0;
-     border-bottom:1px solid var(--rule-strong); white-space:nowrap; vertical-align:bottom; }
-td { padding:.375rem .75rem .375rem 0; border-bottom:1px solid var(--rule); white-space:nowrap; }
-th + th, td + td { padding-left:.75rem; }
-th:last-child, td:last-child { padding-right:0; }
-th.n, td.n { text-align:right; }
-td.t { white-space:normal; }
-
-/* text blocks */
-.falsify { margin-top:1.25rem; }
-.falsify .label { display:block; margin-bottom:.25rem; }
-ul.notes { list-style:none; margin:0; padding:0; font-size:1.0625rem; line-height:1.6875rem; }
-ul.notes li { padding:.625rem 0; border-top:1px solid var(--rule); hyphens:auto; }
-ul.notes li:last-child { border-bottom:1px solid var(--rule); }
-footer { border-top:1px solid var(--rule-strong); margin-top:3.5rem; padding-top:1rem; }
-footer p { font-family:var(--sans); font-size:.8125rem; line-height:1.1875rem; color:var(--fg-2); overflow-wrap:anywhere; }
-
+/* Dashboards: the value at the end of a row, small print, folded tables, charts */
+.rows--values .row__k { flex-basis: 15rem; }
+.row__v { flex: 0 0 8rem; text-align: right; font-weight: 600; }
+.small, .text .small { font: 400 1rem/1.5rem var(--sans); }
+.text .num { margin: 0 0 .5rem; font: 600 1.875rem/2.25rem var(--sans); letter-spacing: -.012em; }
+.text section { max-width: none; margin-top: 5rem; }
+.text section:first-of-type { margin-top: 3rem; }
+.text section > *, .text details > * { max-width: var(--measure); }
+.text section > h2 { margin-top: 0; }
+.fig figcaption .label { display: block; }
+.text .fig:has(+ details) { margin-bottom: 1rem; }
+.text details { margin: 0 0 1.5rem; max-width: none; }
+.text details .table-wrap { margin: .5rem 0 0; }
+.text summary { cursor: pointer; padding: .5rem 0; font: 600 1rem/1.5rem var(--sans); }
+td { font-variant-numeric: tabular-nums; }
+.n { text-align: right; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text, .fig svg text { font-family: var(--sans) !important; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--page); stroke-width: 3px; }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem 2rem; }
+.panel { margin: 0 0 3rem; }
+.text .panel h3 { margin-top: 0; }
+@media (max-width: 37.5rem) {
+  .rows--values .row { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+  .rows--values .row__n { display: none; }
+  .rows--values .row__t { flex: 1 1 100%; }
+  .rows--values .row__k { flex: 1 1 0; }
+  .row__v { flex: 0 0 auto; }
+  .fig__title { padding-inline: .75rem; }
+}
 @media print {
-  :root { --bg:#fff; --fg-1:#26292e; --fg-2:#4f535a; --plate:#fff; }
-  .band { background-image:none; border-bottom:1px solid #26292e; background-color:#fff; color:#26292e; }
-  .band .label, .band .standfirst { color:#26292e; }
-  details.data { display:none; }
+  body, main { display: block; }
+  .fig__plate[data-small-type], .table-wrap { overflow: visible; background: none; }
+  .fig__plate[data-small-type] svg { min-width: 0; }
+  .fig, tr { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .next, .skip, .head__links, .contents { display: none; }
+  .is-paper, .is-book, .is-essay { background: none; }
+  .text { font-size: 11pt; line-height: 1.5; padding-top: 0; }
 }
-</style></head><body>
-<a class="skip" href="#main">Skip to the indicators</a>
-<header class="head"><div class="wrap">
-<a class="brand" href="https://priceofthinking.com/" aria-label="The Price of Thinking, home">
-<svg class="seal" viewBox="0 0 1000 926" fill="currentColor" aria-hidden="true" focusable="false">
-<path fill-rule="evenodd" d="M1000.0 463.0 L999.9 492.7 L999.6 512.6 L999.0 530.0 L998.2 545.9 L997.2 560.7 L996.0 574.7 L994.5 588.1 L992.9 601.0 L991.0 613.4 L988.9 625.3 L986.5 637.0 L984.0 648.2 L981.2 659.2 L978.2 669.8 L975.0 680.2 L971.5 690.3 L967.9 700.1 L964.0 709.7 L959.9 719.1 L955.6 728.2 L951.0 737.2 L946.3 745.8 L941.3 754.3 L936.1 762.6 L930.7 770.6 L925.1 778.5 L919.2 786.1 L913.2 793.5 L906.9 800.7 L900.4 807.7 L893.7 814.6 L886.8 821.2 L879.7 827.6 L872.3 833.8 L864.7 839.8 L856.9 845.6 L848.9 851.2 L840.7 856.6 L832.2 861.8 L823.5 866.8 L814.6 871.6 L805.4 876.2 L796.1 880.7 L786.4 884.9 L776.6 888.8 L766.5 892.6 L756.1 896.2 L745.4 899.6 L734.5 902.8 L723.3 905.8 L711.8 908.6 L700.0 911.1 L687.9 913.5 L675.3 915.7 L662.4 917.6 L649.0 919.4 L635.1 920.9 L620.7 922.3 L605.5 923.4 L589.5 924.3 L572.4 925.1 L553.6 925.6 L532.1 925.9 L500.0 926.0 L467.9 925.9 L446.4 925.6 L427.6 925.1 L410.5 924.3 L394.5 923.4 L379.3 922.3 L364.9 920.9 L351.0 919.4 L337.6 917.6 L324.7 915.7 L312.1 913.5 L300.0 911.1 L288.2 908.6 L276.7 905.8 L265.5 902.8 L254.6 899.6 L243.9 896.2 L233.5 892.6 L223.4 888.8 L213.6 884.9 L203.9 880.7 L194.6 876.2 L185.4 871.6 L176.5 866.8 L167.8 861.8 L159.3 856.6 L151.1 851.2 L143.1 845.6 L135.3 839.8 L127.7 833.8 L120.3 827.6 L113.2 821.2 L106.3 814.6 L99.6 807.7 L93.1 800.7 L86.8 793.5 L80.8 786.1 L74.9 778.5 L69.3 770.6 L63.9 762.6 L58.7 754.3 L53.7 745.8 L49.0 737.2 L44.4 728.2 L40.1 719.1 L36.0 709.7 L32.1 700.1 L28.5 690.3 L25.0 680.2 L21.8 669.8 L18.8 659.2 L16.0 648.2 L13.5 637.0 L11.1 625.3 L9.0 613.4 L7.1 601.0 L5.5 588.1 L4.0 574.7 L2.8 560.7 L1.8 545.9 L1.0 530.0 L0.4 512.6 L0.1 492.7 L0.0 463.0 L0.1 433.3 L0.4 413.4 L1.0 396.0 L1.8 380.1 L2.8 365.3 L4.0 351.3 L5.5 337.9 L7.1 325.0 L9.0 312.6 L11.1 300.7 L13.5 289.0 L16.0 277.8 L18.8 266.8 L21.8 256.2 L25.0 245.8 L28.5 235.7 L32.1 225.9 L36.0 216.3 L40.1 206.9 L44.4 197.8 L49.0 188.8 L53.7 180.2 L58.7 171.7 L63.9 163.4 L69.3 155.4 L74.9 147.5 L80.8 139.9 L86.8 132.5 L93.1 125.3 L99.6 118.3 L106.3 111.4 L113.2 104.8 L120.3 98.4 L127.7 92.2 L135.3 86.2 L143.1 80.4 L151.1 74.8 L159.3 69.4 L167.8 64.2 L176.5 59.2 L185.4 54.4 L194.6 49.8 L203.9 45.3 L213.6 41.1 L223.4 37.2 L233.5 33.4 L243.9 29.8 L254.6 26.4 L265.5 23.2 L276.7 20.2 L288.2 17.4 L300.0 14.9 L312.1 12.5 L324.7 10.3 L337.6 8.4 L351.0 6.6 L364.9 5.1 L379.3 3.7 L394.5 2.6 L410.5 1.7 L427.6 0.9 L446.4 0.4 L467.9 0.1 L500.0 0.0 L532.1 0.1 L553.6 0.4 L572.4 0.9 L589.5 1.7 L605.5 2.6 L620.7 3.7 L635.1 5.1 L649.0 6.6 L662.4 8.4 L675.3 10.3 L687.9 12.5 L700.0 14.9 L711.8 17.4 L723.3 20.2 L734.5 23.2 L745.4 26.4 L756.1 29.8 L766.5 33.4 L776.6 37.2 L786.4 41.1 L796.1 45.3 L805.4 49.8 L814.6 54.4 L823.5 59.2 L832.2 64.2 L840.7 69.4 L848.9 74.8 L856.9 80.4 L864.7 86.2 L872.3 92.2 L879.7 98.4 L886.8 104.8 L893.7 111.4 L900.4 118.3 L906.9 125.3 L913.2 132.5 L919.2 139.9 L925.1 147.5 L930.7 155.4 L936.1 163.4 L941.3 171.7 L946.3 180.2 L951.0 188.8 L955.6 197.8 L959.9 206.9 L964.0 216.3 L967.9 225.9 L971.5 235.7 L975.0 245.8 L978.2 256.2 L981.2 266.8 L984.0 277.8 L986.5 289.0 L988.9 300.7 L991.0 312.6 L992.9 325.0 L994.5 337.9 L996.0 351.3 L997.2 365.3 L998.2 380.1 L999.0 396.0 L999.6 413.4 L999.9 433.3 Z M937.9 435.1 L937.6 416.4 L937.1 400.1 L936.4 385.1 L935.6 371.2 L934.5 358.0 L933.2 345.4 L931.8 333.4 L930.1 321.7 L928.2 310.5 L926.2 299.6 L924.0 289.0 L921.5 278.7 L918.9 268.7 L916.1 259.0 L913.1 249.5 L909.8 240.2 L906.4 231.2 L902.9 222.4 L899.1 213.8 L895.1 205.4 L890.9 197.3 L886.6 189.3 L882.0 181.5 L877.3 174.0 L872.4 166.6 L867.3 159.5 L861.9 152.5 L856.5 145.7 L850.8 139.1 L844.9 132.7 L838.8 126.5 L832.6 120.5 L826.1 114.6 L819.5 109.0 L812.7 103.5 L805.6 98.3 L798.4 93.2 L791.0 88.3 L783.4 83.6 L775.6 79.1 L767.6 74.7 L759.4 70.6 L750.9 66.7 L742.3 62.9 L733.4 59.3 L724.3 56.0 L715.0 52.8 L705.5 49.8 L695.6 47.0 L685.6 44.4 L675.2 42.0 L664.6 39.7 L653.6 37.7 L642.3 35.9 L630.5 34.2 L618.4 32.8 L605.7 31.5 L592.4 30.4 L578.4 29.6 L563.4 28.9 L547.0 28.4 L528.1 28.1 L500.0 28.0 L471.9 28.1 L453.0 28.4 L436.6 28.9 L421.6 29.6 L407.6 30.4 L394.3 31.5 L381.6 32.8 L369.5 34.2 L357.7 35.9 L346.4 37.7 L335.4 39.7 L324.8 42.0 L314.4 44.4 L304.4 47.0 L294.5 49.8 L285.0 52.8 L275.7 56.0 L266.6 59.3 L257.7 62.9 L249.1 66.7 L240.6 70.6 L232.4 74.7 L224.4 79.1 L216.6 83.6 L209.0 88.3 L201.6 93.2 L194.4 98.3 L187.3 103.5 L180.5 109.0 L173.9 114.6 L167.4 120.5 L161.2 126.5 L155.1 132.7 L149.2 139.1 L143.5 145.7 L138.1 152.5 L132.7 159.5 L127.6 166.6 L122.7 174.0 L118.0 181.5 L113.4 189.3 L109.1 197.3 L104.9 205.4 L100.9 213.8 L97.1 222.4 L93.6 231.2 L90.2 240.2 L86.9 249.5 L83.9 259.0 L81.1 268.7 L78.5 278.7 L76.0 289.0 L73.8 299.6 L71.8 310.5 L69.9 321.7 L68.2 333.4 L66.8 345.4 L65.5 358.0 L64.4 371.2 L63.6 385.1 L62.9 400.1 L62.4 416.4 L62.1 435.1 L62.0 463.0 L62.1 490.9 L62.4 509.6 L62.9 525.9 L63.6 540.9 L64.4 554.8 L65.5 568.0 L66.8 580.6 L68.2 592.6 L69.9 604.3 L71.8 615.5 L73.8 626.4 L76.0 637.0 L78.5 647.3 L81.1 657.3 L83.9 667.0 L86.9 676.5 L90.2 685.8 L93.6 694.8 L97.1 703.6 L100.9 712.2 L104.9 720.6 L109.1 728.7 L113.4 736.7 L118.0 744.5 L122.7 752.0 L127.6 759.4 L132.7 766.5 L138.1 773.5 L143.5 780.3 L149.2 786.9 L155.1 793.3 L161.2 799.5 L167.4 805.5 L173.9 811.4 L180.5 817.0 L187.3 822.5 L194.4 827.7 L201.6 832.8 L209.0 837.7 L216.6 842.4 L224.4 846.9 L232.4 851.3 L240.6 855.4 L249.1 859.3 L257.7 863.1 L266.6 866.7 L275.7 870.0 L285.0 873.2 L294.5 876.2 L304.4 879.0 L314.4 881.6 L324.8 884.0 L335.4 886.3 L346.4 888.3 L357.7 890.1 L369.5 891.8 L381.6 893.2 L394.3 894.5 L407.6 895.6 L421.6 896.4 L436.6 897.1 L453.0 897.6 L471.9 897.9 L500.0 898.0 L528.1 897.9 L547.0 897.6 L563.4 897.1 L578.4 896.4 L592.4 895.6 L605.7 894.5 L618.4 893.2 L630.5 891.8 L642.3 890.1 L653.6 888.3 L664.6 886.3 L675.2 884.0 L685.6 881.6 L695.6 879.0 L705.5 876.2 L715.0 873.2 L724.3 870.0 L733.4 866.7 L742.3 863.1 L750.9 859.3 L759.4 855.4 L767.6 851.3 L775.6 846.9 L783.4 842.4 L791.0 837.7 L798.4 832.8 L805.6 827.7 L812.7 822.5 L819.5 817.0 L826.1 811.4 L832.6 805.5 L838.8 799.5 L844.9 793.3 L850.8 786.9 L856.5 780.3 L861.9 773.5 L867.3 766.5 L872.4 759.4 L877.3 752.0 L882.0 744.5 L886.6 736.7 L890.9 728.7 L895.1 720.6 L899.1 712.2 L902.9 703.6 L906.4 694.8 L909.8 685.8 L913.1 676.5 L916.1 667.0 L918.9 657.3 L921.5 647.3 L924.0 637.0 L926.2 626.4 L928.2 615.5 L930.1 604.3 L931.8 592.6 L933.2 580.6 L934.5 568.0 L935.6 554.8 L936.4 540.9 L937.1 525.9 L937.6 509.6 L937.9 490.9 L938.0 463.0 Z"/>
-<path d="M302.33060510668065 552.3669115075202V605.6398041273172Q302.33060510668065 619.0397341727877 310.5012941587968 623.6153200419727Q318.6719832109129 628.1909059111578 340.8962574326688 629.4982161594963V642.2444910807975H221.60419727177333V629.825043721581Q232.71633438265127 628.5177334732424 237.9455753760056 626.7201818817769Q243.1748163693599 624.9226302903113 244.80895417978311 620.5104582021686Q246.44309199020634 616.0982861140259 246.44309199020634 607.2739419377405V447.7820916404337Q246.44309199020634 438.95774746414827 244.80895417978311 434.54557537600556Q243.1748163693599 430.13340328786285 237.9455753760056 428.3358516963973Q232.71633438265127 426.53830010493175 221.60419727177333 425.23098985659317V412.81154249737665H327.823154949283Q359.19860090940887 412.81154249737665 379.4619097586569 421.9627142357467Q399.7252186079049 431.1138859741168 409.5300454704442 446.63819517313743Q419.33487233298354 462.1625043721581 419.33487233298354 481.44533053515215Q419.33487233298354 514.1280867436167 396.29352920601605 533.2474991255684Q373.2521860790486 552.3669115075202 326.18901713885975 552.3669115075202ZM302.33060510668065 426.8651276670164V536.6791885274572H313.11591465547394Q338.6084644980763 536.6791885274572 351.1913256383351 522.1353620146905Q363.7741867785939 507.5915355019238 363.7741867785939 482.09898565932144Q363.7741867785939 456.93326337880376 350.5376705141658 441.8991955229101Q337.3011542497377 426.8651276670164 313.11591465547394 426.8651276670164Z"/>
-<path d="M448.5042322490381 283.7555089192025H770.7357817418679L778.3958027282267 406.8265127667016H760.0117523609654Q742.6490381252187 367.5050717033928 730.6483385799231 344.7803427771948Q718.6476390346276 322.0556138509968 706.1362714235747 312.60825463448754Q693.624903812522 303.1608954179783 675.2408534452607 303.1608954179783H653.2821266176985V589.6456803077999Q653.2821266176985 603.4337180832459 657.1121371108779 609.8170689052117Q660.9421476040575 616.2004197271774 670.6448408534453 618.498426023085Q680.3475341028332 620.7964323189926 697.1995802728227 622.8391045820217V642.2444910807975H522.0404337180832V622.8391045820217Q539.4031479538301 620.7964323189926 548.8505071703394 618.498426023085Q558.2978663868486 616.2004197271774 562.3832109129066 609.8170689052117Q566.4685554389647 603.4337180832459 566.4685554389647 589.6456803077999V303.1608954179783H543.9991605456454Q525.615110178384 303.1608954179783 513.3590766002098 312.60825463448754Q501.1030430220357 322.0556138509968 489.10234347674015 344.7803427771948Q477.1016439314446 367.5050717033928 459.22826162994056 406.8265127667016H440.84421126267927Z"/>
-</svg>
-<svg class="name" viewBox="0.02 28.80 456.90 24.50" fill="currentColor" aria-hidden="true" focusable="false">
-<g transform="translate(-0.48 7)">
-<g>
-<path d="M0.99 22.13H21.32L21.83 29.58H20.94Q19.92 27.13 19.19 25.75Q18.46 24.38 17.61 23.81Q16.76 23.25 15.33 23.25H13.16V42.67Q13.16 43.62 13.48 44.06Q13.8 44.5 14.5 44.66Q15.2 44.81 16.35 44.98V46H5.95V44.98Q7.14 44.81 7.84 44.66Q8.53 44.5 8.86 44.06Q9.18 43.62 9.18 42.67V23.25H6.97Q5.58 23.25 4.71 23.81Q3.84 24.38 3.13 25.75Q2.41 27.13 1.39 29.58H0.48Z"/>
-<path d="M32.88 25.57V33.01H44.03V25.57Q44.03 24.61 43.83 24.15Q43.62 23.7 43.01 23.49Q42.4 23.29 41.17 23.15V22.13H50.9V23.15Q49.67 23.29 49.06 23.49Q48.45 23.7 48.25 24.15Q48.04 24.61 48.04 25.57V42.57Q48.04 43.52 48.25 43.98Q48.45 44.44 49.06 44.62Q49.67 44.81 50.9 44.98V46H41.17V44.98Q42.4 44.81 43.01 44.62Q43.62 44.44 43.83 43.98Q44.03 43.52 44.03 42.57V34.41H32.88V42.57Q32.88 43.52 33.08 43.98Q33.29 44.44 33.9 44.62Q34.51 44.81 35.73 44.98V46H26.01V44.98Q27.23 44.81 27.85 44.62Q28.46 44.44 28.66 43.98Q28.87 43.52 28.87 42.57V25.57Q28.87 24.61 28.66 24.15Q28.46 23.7 27.85 23.49Q27.23 23.29 26.01 23.15V22.13H35.73V23.15Q34.51 23.29 33.9 23.49Q33.29 23.7 33.08 24.15Q32.88 24.61 32.88 25.57Z"/>
-<path d="M55.52 46V44.98Q56.75 44.81 57.36 44.62Q57.97 44.44 58.17 43.98Q58.38 43.52 58.38 42.57V25.57Q58.38 24.61 58.17 24.15Q57.97 23.7 57.36 23.49Q56.75 23.29 55.52 23.15V22.13H73.68L73.85 28.01H73.03Q72.25 26.18 71.54 25.16Q70.82 24.14 69.97 23.75Q69.12 23.36 67.86 23.36H62.39V33.05H67.29Q68.41 33.05 68.92 32.28Q69.43 31.52 69.67 29.95H70.72V37.4H69.67Q69.43 35.8 68.92 35.07Q68.41 34.34 67.29 34.34H62.39V42.46Q62.39 43.82 63.16 44.3Q63.92 44.78 65.59 44.78H68.24Q69.53 44.78 70.43 44.27Q71.33 43.76 72.17 42.6Q73 41.44 74.09 39.57H75.07L74.02 46Z"/>
-<path d="M95.85 36.38V42.23Q95.85 43.21 96.2 43.76Q96.56 44.3 97.46 44.54Q98.36 44.78 99.99 44.91V46H88.98V44.98Q90.2 44.81 90.81 44.62Q91.43 44.44 91.63 43.98Q91.83 43.52 91.83 42.57V25.57Q91.83 24.61 91.63 24.15Q91.43 23.7 90.81 23.49Q90.2 23.29 88.98 23.15V22.13H98.6Q101.73 22.13 103.75 23.1Q105.77 24.07 106.76 25.67Q107.75 27.27 107.75 29.17Q107.75 32.37 105.47 34.37Q103.19 36.38 98.63 36.38ZM95.85 23.36V35.09H97.75Q100.78 35.09 102.15 33.56Q103.53 32.03 103.53 29.27Q103.53 27.61 102.92 26.28Q102.31 24.95 101.03 24.15Q99.76 23.36 97.75 23.36Z"/>
-<path d="M119 35.66V42.57Q119 43.52 119.2 43.98Q119.41 44.44 120.02 44.62Q120.63 44.81 121.86 44.98V46H112.13V44.98Q113.36 44.81 113.97 44.62Q114.58 44.44 114.78 43.98Q114.99 43.52 114.99 42.57V25.57Q114.99 24.61 114.78 24.15Q114.58 23.7 113.97 23.49Q113.36 23.29 112.13 23.15V22.13H122.03Q126.31 22.13 128.54 23.95Q130.76 25.77 130.76 28.69Q130.76 30.6 129.85 31.92Q128.93 33.25 127.59 34.02Q126.24 34.78 124.98 35.05L130.36 42.12Q131.55 43.69 132.48 44.3Q133.42 44.91 134.78 44.98V46H129.06Q128.32 45.49 127.67 44.69Q127.02 43.89 126.24 42.84L121.07 35.66ZM120.9 23.39H119V34.41H121.01Q123.86 34.41 125.22 32.89Q126.58 31.38 126.58 28.69Q126.58 26.45 125.21 24.92Q123.83 23.39 120.9 23.39Z"/>
-<path d="M145.32 25.57V42.57Q145.32 43.52 145.52 43.98Q145.72 44.44 146.34 44.62Q146.95 44.81 148.17 44.98V46H138.45V44.98Q139.67 44.81 140.28 44.62Q140.9 44.44 141.1 43.98Q141.3 43.52 141.3 42.57V25.57Q141.3 24.61 141.1 24.15Q140.9 23.7 140.28 23.49Q139.67 23.29 138.45 23.15V22.13H148.17V23.15Q146.95 23.29 146.34 23.49Q145.72 23.7 145.52 24.15Q145.32 24.61 145.32 25.57Z"/>
-<path d="M164.49 21.79Q166.7 21.79 168.57 22.32Q170.44 22.85 171.9 23.8L171.94 29H170.85Q169.66 23.05 164.53 23.05Q162.08 23.05 160.45 24.49Q158.81 25.94 158.02 28.34Q157.22 30.73 157.22 33.66Q157.22 36.82 158.1 39.4Q158.98 41.99 160.68 43.52Q162.38 45.05 164.83 45.05Q167.38 45.05 169.03 43.45Q170.68 41.85 171.53 38.21H172.69L172.21 44.4Q170.71 45.32 168.84 45.83Q166.97 46.34 164.63 46.34Q161.02 46.34 158.39 44.86Q155.75 43.38 154.33 40.73Q152.9 38.08 152.9 34.61Q152.9 30.7 154.43 27.83Q155.96 24.95 158.58 23.37Q161.19 21.79 164.49 21.79Z"/>
-<path d="M177.31 46V44.98Q178.53 44.81 179.15 44.62Q179.76 44.44 179.96 43.98Q180.17 43.52 180.17 42.57V25.57Q180.17 24.61 179.96 24.15Q179.76 23.7 179.15 23.49Q178.53 23.29 177.31 23.15V22.13H195.47L195.64 28.01H194.82Q194.04 26.18 193.32 25.16Q192.61 24.14 191.76 23.75Q190.91 23.36 189.65 23.36H184.18V33.05H189.07Q190.2 33.05 190.71 32.28Q191.22 31.52 191.45 29.95H192.51V37.4H191.45Q191.22 35.8 190.71 35.07Q190.2 34.34 189.07 34.34H184.18V42.46Q184.18 43.82 184.94 44.3Q185.71 44.78 187.37 44.78H190.03Q191.32 44.78 192.22 44.27Q193.12 43.76 193.95 42.6Q194.79 41.44 195.87 39.57H196.86L195.81 46Z"/>
-<path d="M221.68 46.34Q219.06 46.34 217.06 45.39Q215.05 44.44 213.67 42.77Q212.3 41.1 211.58 38.98Q210.87 36.85 210.87 34.54Q210.87 30.63 212.35 27.78Q213.83 24.92 216.34 23.36Q218.86 21.79 221.99 21.79Q224.6 21.79 226.61 22.74Q228.62 23.7 229.99 25.36Q231.37 27.03 232.08 29.15Q232.8 31.28 232.8 33.59Q232.8 37.47 231.32 40.34Q229.84 43.21 227.32 44.78Q224.81 46.34 221.68 46.34ZM221.99 45.08Q223.58 45.08 224.79 44.2Q226 43.31 226.81 41.8Q227.63 40.29 228.04 38.32Q228.45 36.34 228.45 34.17Q228.45 32.13 228.06 30.14Q227.66 28.15 226.83 26.55Q226 24.95 224.72 24Q223.45 23.05 221.68 23.05Q220.05 23.05 218.84 23.93Q217.63 24.82 216.84 26.33Q216.04 27.84 215.63 29.82Q215.22 31.79 215.22 33.96Q215.22 36 215.61 37.99Q216 39.98 216.84 41.58Q217.67 43.18 218.94 44.13Q220.22 45.08 221.99 45.08Z"/>
-<path d="M244.43 34.64V42.23Q244.43 43.21 244.78 43.76Q245.14 44.3 246.04 44.54Q246.94 44.78 248.57 44.91V46H237.56V44.98Q238.78 44.81 239.39 44.62Q240.01 44.44 240.21 43.98Q240.41 43.52 240.41 42.57V25.57Q240.41 24.61 240.21 24.15Q240.01 23.7 239.39 23.49Q238.78 23.29 237.56 23.15V22.13H255.14L255.27 28.15H254.49Q253.81 26.28 253.1 25.24Q252.38 24.21 251.48 23.78Q250.58 23.36 249.32 23.36H244.43V33.35H248.71Q249.83 33.35 250.31 32.54Q250.78 31.72 251.02 30.16H252.04V37.84H251.02Q250.78 36.24 250.31 35.44Q249.83 34.64 248.71 34.64Z"/>
-<path d="M269.42 22.13H289.75L290.26 29.58H289.37Q288.35 27.13 287.62 25.75Q286.89 24.38 286.04 23.81Q285.19 23.25 283.76 23.25H281.59V42.67Q281.59 43.62 281.91 44.06Q282.23 44.5 282.93 44.66Q283.63 44.81 284.78 44.98V46H274.38V44.98Q275.57 44.81 276.27 44.66Q276.96 44.5 277.29 44.06Q277.61 43.62 277.61 42.67V23.25H275.4Q274.01 23.25 273.14 23.81Q272.27 24.38 271.56 25.75Q270.84 27.13 269.82 29.58H268.91Z"/>
-<path d="M301.31 25.57V33.01H312.46V25.57Q312.46 24.61 312.26 24.15Q312.05 23.7 311.44 23.49Q310.83 23.29 309.6 23.15V22.13H319.33V23.15Q318.1 23.29 317.49 23.49Q316.88 23.7 316.68 24.15Q316.47 24.61 316.47 25.57V42.57Q316.47 43.52 316.68 43.98Q316.88 44.44 317.49 44.62Q318.1 44.81 319.33 44.98V46H309.6V44.98Q310.83 44.81 311.44 44.62Q312.05 44.44 312.26 43.98Q312.46 43.52 312.46 42.57V34.41H301.31V42.57Q301.31 43.52 301.51 43.98Q301.72 44.44 302.33 44.62Q302.94 44.81 304.16 44.98V46H294.44V44.98Q295.66 44.81 296.28 44.62Q296.89 44.44 297.09 43.98Q297.3 43.52 297.3 42.57V25.57Q297.3 24.61 297.09 24.15Q296.89 23.7 296.28 23.49Q295.66 23.29 294.44 23.15V22.13H304.16V23.15Q302.94 23.29 302.33 23.49Q301.72 23.7 301.51 24.15Q301.31 24.61 301.31 25.57Z"/>
-<path d="M330.82 25.57V42.57Q330.82 43.52 331.02 43.98Q331.23 44.44 331.84 44.62Q332.45 44.81 333.68 44.98V46H323.95V44.98Q325.18 44.81 325.79 44.62Q326.4 44.44 326.6 43.98Q326.81 43.52 326.81 42.57V25.57Q326.81 24.61 326.6 24.15Q326.4 23.7 325.79 23.49Q325.18 23.29 323.95 23.15V22.13H333.68V23.15Q332.45 23.29 331.84 23.49Q331.23 23.7 331.02 24.15Q330.82 24.61 330.82 25.57Z"/>
-<path d="M357.58 39.23V25.6Q357.58 24.65 357.32 24.17Q357.07 23.7 356.35 23.49Q355.64 23.29 354.21 23.15V22.13H362V23.15Q360.77 23.29 360.14 23.49Q359.52 23.7 359.31 24.17Q359.11 24.65 359.11 25.6V46.1H357.88L342.75 26.79V42.53Q342.75 43.48 343.01 43.96Q343.26 44.44 344 44.64Q344.73 44.84 346.12 44.98V46H338.33V44.98Q339.59 44.81 340.2 44.62Q340.82 44.44 341.02 43.96Q341.22 43.48 341.22 42.53V25.26Q340.37 24.14 339.83 23.68Q339.29 23.22 338.3 23.15V22.13H344.32Z"/>
-<path d="M377.03 32.5 384.54 42.36Q385.36 43.42 385.92 43.96Q386.48 44.5 387.09 44.71Q387.7 44.91 388.62 44.98V46H382.98Q382.26 45.42 381.51 44.61Q380.77 43.79 380.05 42.84L373.56 34.24L382.02 25.36Q382.33 25.06 382.57 24.72Q382.81 24.38 382.81 24.04Q382.81 23.59 382.3 23.44Q381.79 23.29 380.19 23.15V22.13H387.53V23.15Q386.41 23.22 385.8 23.61Q385.19 24 384.4 24.78ZM373.12 25.57V42.57Q373.12 43.52 373.32 43.98Q373.52 44.44 374.14 44.62Q374.75 44.81 375.97 44.98V46H366.25V44.98Q367.47 44.81 368.08 44.62Q368.7 44.44 368.9 43.98Q369.1 43.52 369.1 42.57V25.57Q369.1 24.61 368.9 24.15Q368.7 23.7 368.08 23.49Q367.47 23.29 366.25 23.15V22.13H375.97V23.15Q374.75 23.29 374.14 23.49Q373.52 23.7 373.32 24.15Q373.12 24.61 373.12 25.57Z"/>
-<path d="M399.16 25.57V42.57Q399.16 43.52 399.36 43.98Q399.57 44.44 400.18 44.62Q400.79 44.81 402.02 44.98V46H392.29V44.98Q393.52 44.81 394.13 44.62Q394.74 44.44 394.94 43.98Q395.15 43.52 395.15 42.57V25.57Q395.15 24.61 394.94 24.15Q394.74 23.7 394.13 23.49Q393.52 23.29 392.29 23.15V22.13H402.02V23.15Q400.79 23.29 400.18 23.49Q399.57 23.7 399.36 24.15Q399.16 24.61 399.16 25.57Z"/>
-<path d="M425.92 39.23V25.6Q425.92 24.65 425.66 24.17Q425.41 23.7 424.69 23.49Q423.98 23.29 422.55 23.15V22.13H430.34V23.15Q429.11 23.29 428.49 23.49Q427.86 23.7 427.65 24.17Q427.45 24.65 427.45 25.6V46.1H426.22L411.09 26.79V42.53Q411.09 43.48 411.35 43.96Q411.6 44.44 412.34 44.64Q413.07 44.84 414.46 44.98V46H406.67V44.98Q407.93 44.81 408.54 44.62Q409.16 44.44 409.36 43.96Q409.56 43.48 409.56 42.53V25.26Q408.71 24.14 408.17 23.68Q407.63 23.22 406.64 23.15V22.13H412.66Z"/>
-<path d="M450.7 43.89V38.28Q450.7 37.33 450.5 36.87Q450.3 36.41 449.68 36.22Q449.07 36.04 447.85 35.9V34.85H457.37V35.9Q456.14 36.04 455.53 36.22Q454.92 36.41 454.72 36.87Q454.51 37.33 454.51 38.28V43.93Q452.88 45.01 450.81 45.68Q448.73 46.34 446.15 46.34Q442.54 46.34 439.96 44.78Q437.38 43.21 436.02 40.54Q434.66 37.87 434.66 34.61Q434.66 30.67 436.2 27.79Q437.75 24.92 440.42 23.36Q443.09 21.79 446.45 21.79Q448.66 21.79 450.59 22.27Q452.51 22.74 453.97 23.73V29H452.88Q452.3 26.08 450.72 24.55Q449.14 23.02 446.52 23.02Q443.9 23.02 442.24 24.46Q440.57 25.91 439.77 28.34Q438.97 30.77 438.97 33.69Q438.97 35.94 439.43 37.99Q439.89 40.05 440.83 41.65Q441.76 43.25 443.19 44.16Q444.62 45.08 446.59 45.08Q447.78 45.08 448.83 44.83Q449.89 44.57 450.7 43.89Z"/>
-</g>
-</g></svg>
-</a>
-<nav aria-label="Site"><span class="here" aria-current="page">Indicators</span>
-<a href="https://priceofthinking.com/chapters/the-boom/">The book</a></nav>
-</div></header>
-<section class="band" aria-labelledby="t"><div class="wrap">
-<p class="label">Companion to <a href="https://priceofthinking.com/chapters/the-boom/">chapter&nbsp;9 of <em>The Price of Thinking</em></a></p>
-<h1 id="t">AI boom indicators</h1>
-<p class="standfirst">Four falsifiable indicators of whether the AI investment boom is being financed in a way that can absorb disappointment.</p>
-</div></section>
-<main id="main"><div class="wrap">
-<p class="meta stamp">Last refresh: 2026-12-15 &middot; updated weekly, automatically &middot;
-<a href="https://github.com/allangiraf-hub/price-of-thinking-indicators">source &amp; methodology</a></p>
-<p>Every number is drawn from a public primary source: SEC filings, FRED, and the GPU rental marketplace.</p>
-<div class="readings" role="list"><div class="reading" role="listitem"><span class="num">6.3 : 1</span><span class="meta">Capex against estimated AI revenue, 2025</span></div><div class="reading" role="listitem"><span class="num">1.74</span><span class="meta">Oracle: capex / operating cash flow, 2026</span></div><div class="reading" role="listitem"><span class="num">6 → 5 years</span><span class="meta">Amazon shortened its server lives</span></div><div class="reading" role="listitem"><span class="num">$4.96</span><span class="meta">B200 median rental price per GPU-hour, 2026-07-06</span></div></div>
-<section class="ind" aria-labelledby="h1">
-<span class="kicker">Indicator 1</span>
-<h2 id="h1">Capex vs AI revenue</h2>
-<figure class="plate" id="fig-1">
-<div class="top"><span class="fig-no">Figure 1.</span>
-<p class="fig-title">In 2025, hyperscaler capex ran at 6.3 times estimated AI revenue</p>
-<p class="measure">USD bn per year, calendar years; ratio of capex to AI revenue labelled</p></div>
-<div class="art"><img src="charts/capex_vs_revenue.png" width="1135" height="715" alt="Bar chart of annual capex of five hyperscalers from 2019, with the one year of estimated AI revenue drawn narrower in front. In 2025, hyperscaler capex ran at 6.3 times estimated AI revenue."></div>
-<p class="src"><b>Source:</b> SEC EDGAR XBRL company facts (Microsoft, Alphabet, Amazon, Meta, Oracle; payments for property, plant and equipment); AI revenue is a single curated estimate, Derek Thompson, 2025.</p>
+.text--flush { padding-top: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top is-book">
+<h1 class="top__name">AI boom indicators</h1>
+<p class="top__line">Four indicators of whether the AI investment boom is being financed in a way that can absorb disappointment.</p>
+<nav class="top__links" aria-label="Site"><a href="https://returns.priceofthinking.com/">Returns</a><a href="https://priceofthinking.com/">The book</a></nav>
+</header>
+<main id="main">
+<section class="field is-essay" style="flex:none;padding-bottom:.875rem" aria-label="The four indicators"><ul class="rows rows--values" role="list">
+<li><a class="row" href="#capex"><span class="row__n">1</span><span class="row__t">Capital spending against AI revenue</span><span class="row__k">2025</span><span class="row__v">6.3 to 1</span></a></li>
+<li><a class="row" href="#depr"><span class="row__n">2</span><span class="row__t">How long the servers are assumed to last</span><span class="row__k">Amazon</span><span class="row__v">6 to 5 years</span></a></li>
+<li><a class="row" href="#fin"><span class="row__n">3</span><span class="row__t">Cash flow or debt</span><span class="row__k">Oracle, 2026</span><span class="row__v">1.7 times</span></a></li>
+<li><a class="row" href="#gpu"><span class="row__n">4</span><span class="row__t">The rental price of a chip</span><span class="row__k">B200, last seen 6 July 2026</span><span class="row__v">$4.96 an hour</span></a></li>
+</ul></section>
+<div class="text">
+<p>Every number comes from a public primary source: company filings with the SEC, FRED, and the GPU rental marketplace vast.ai. The one exception is AI revenue, which has no official series and is a cited estimate. These indicators accompany <a href="https://priceofthinking.com/chapters/the-boom/">chapter 9 of <em>The Price of Thinking</em></a>.</p>
+<p class="small">Last refreshed 15 December 2026. Refreshed automatically every week. <a href="https://github.com/allangiraf-hub/price-of-thinking-indicators">Code and data</a>.</p>
+<section id="capex" aria-labelledby="h-capex">
+<h2 id="h-capex">1. Capital spending against AI revenue</h2>
+<p>Doubt the boom if the ratio keeps widening while revenue growth stalls.</p>
+<figure class="fig fig--scroll">
+<div class="fig__title">In 2025, hyperscaler capex ran at 6.3 times estimated AI revenue<span class="label">USD bn per year, calendar years; ratio of capex to AI revenue labelled</span></div>
+<div class="fig__plate" data-small-type style="--fig-minw:30rem" tabindex="0" role="region" aria-label="Chart, scrolls sideways on a small screen"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460.8 252" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-label="Bar chart of annual capex of five hyperscalers from 2019, with the one year of estimated AI revenue drawn narrower in front. In 2025, hyperscaler capex ran at 6.3 times estimated AI revenue.">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="capex_vs_revenue-figure_1">
+  <g id="capex_vs_revenue-patch_1">
+   <path d="M 0 252 
+L 460.8 252 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="capex_vs_revenue-axes_1">
+   <g id="capex_vs_revenue-patch_2">
+    <path d="M 29.656953 232.645756 
+L 452.16 232.645756 
+L 452.16 3.00024 
+L 29.656953 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="capex_vs_revenue-matplotlib.axis_1">
+    <g id="capex_vs_revenue-xtick_1">
+     <g id="capex_vs_revenue-line2d_1">
+      <defs>
+       <path id="capex_vs_revenue-md7a688f5ad" d="M 0 0 
+L 0 3 
+" style="stroke: #141414; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="64.487495" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_1">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="64.487495" y="246.790043" transform="rotate(-0 64.487495 246.790043)">2019</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-xtick_2">
+     <g id="capex_vs_revenue-line2d_2">
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="114.89349" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_2">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="114.89349" y="246.790043" transform="rotate(-0 114.89349 246.790043)">2020</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-xtick_3">
+     <g id="capex_vs_revenue-line2d_3">
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="165.299485" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_3">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="165.299485" y="246.790043" transform="rotate(-0 165.299485 246.790043)">2021</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-xtick_4">
+     <g id="capex_vs_revenue-line2d_4">
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="215.705479" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_4">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="215.705479" y="246.790043" transform="rotate(-0 215.705479 246.790043)">2022</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-xtick_5">
+     <g id="capex_vs_revenue-line2d_5">
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="266.111474" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_5">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="266.111474" y="246.790043" transform="rotate(-0 266.111474 246.790043)">2023</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-xtick_6">
+     <g id="capex_vs_revenue-line2d_6">
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="316.517468" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_6">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="316.517468" y="246.790043" transform="rotate(-0 316.517468 246.790043)">2024</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-xtick_7">
+     <g id="capex_vs_revenue-line2d_7">
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="366.923463" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_7">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="366.923463" y="246.790043" transform="rotate(-0 366.923463 246.790043)">2025</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-xtick_8">
+     <g id="capex_vs_revenue-line2d_8">
+      <g>
+       <use xlink:href="#capex_vs_revenue-md7a688f5ad" x="417.329458" y="232.645756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="capex_vs_revenue-text_8">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="417.329458" y="246.790043" transform="rotate(-0 417.329458 246.790043)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="capex_vs_revenue-matplotlib.axis_2">
+    <g id="capex_vs_revenue-ytick_1">
+     <g id="capex_vs_revenue-line2d_9">
+      <path d="M 29.656953 232.645756 
+L 452.16 232.645756 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_10"/>
+     <g id="capex_vs_revenue-text_9">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="236.4679" transform="rotate(-0 26.156953 236.4679)">0</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_2">
+     <g id="capex_vs_revenue-line2d_11">
+      <path d="M 29.656953 206.14102 
+L 452.16 206.14102 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_12"/>
+     <g id="capex_vs_revenue-text_10">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="209.963163" transform="rotate(-0 26.156953 209.963163)">50</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_3">
+     <g id="capex_vs_revenue-line2d_13">
+      <path d="M 29.656953 179.636284 
+L 452.16 179.636284 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_14"/>
+     <g id="capex_vs_revenue-text_11">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="183.458427" transform="rotate(-0 26.156953 183.458427)">100</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_4">
+     <g id="capex_vs_revenue-line2d_15">
+      <path d="M 29.656953 153.131547 
+L 452.16 153.131547 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_16"/>
+     <g id="capex_vs_revenue-text_12">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="156.953691" transform="rotate(-0 26.156953 156.953691)">150</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_5">
+     <g id="capex_vs_revenue-line2d_17">
+      <path d="M 29.656953 126.626811 
+L 452.16 126.626811 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_18"/>
+     <g id="capex_vs_revenue-text_13">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="130.448955" transform="rotate(-0 26.156953 130.448955)">200</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_6">
+     <g id="capex_vs_revenue-line2d_19">
+      <path d="M 29.656953 100.122075 
+L 452.16 100.122075 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_20"/>
+     <g id="capex_vs_revenue-text_14">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="103.944219" transform="rotate(-0 26.156953 103.944219)">250</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_7">
+     <g id="capex_vs_revenue-line2d_21">
+      <path d="M 29.656953 73.617339 
+L 452.16 73.617339 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_22"/>
+     <g id="capex_vs_revenue-text_15">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="77.439482" transform="rotate(-0 26.156953 77.439482)">300</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_8">
+     <g id="capex_vs_revenue-line2d_23">
+      <path d="M 29.656953 47.112603 
+L 452.16 47.112603 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_24"/>
+     <g id="capex_vs_revenue-text_16">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="50.934746" transform="rotate(-0 26.156953 50.934746)">350</text>
+     </g>
+    </g>
+    <g id="capex_vs_revenue-ytick_9">
+     <g id="capex_vs_revenue-line2d_25">
+      <path d="M 29.656953 20.607866 
+L 452.16 20.607866 
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="capex_vs_revenue-line2d_26"/>
+     <g id="capex_vs_revenue-text_17">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="26.156953" y="24.43001" transform="rotate(-0 26.156953 24.43001)">400</text>
+     </g>
+    </g>
+   </g>
+   <g id="capex_vs_revenue-patch_3">
+    <path d="M 48.861637 232.645756 
+L 80.113354 232.645756 
+L 80.113354 194.956021 
+L 48.861637 194.956021 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_4">
+    <path d="M 99.267632 232.645756 
+L 130.519348 232.645756 
+L 130.519348 182.498795 
+L 99.267632 182.498795 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_5">
+    <path d="M 149.673626 232.645756 
+L 180.925343 232.645756 
+L 180.925343 165.270717 
+L 149.673626 165.270717 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_6">
+    <path d="M 200.079621 232.645756 
+L 231.331338 232.645756 
+L 231.331338 150.481074 
+L 200.079621 150.481074 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_7">
+    <path d="M 250.485616 232.645756 
+L 281.737332 232.645756 
+L 281.737332 153.661642 
+L 250.485616 153.661642 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_8">
+    <path d="M 300.89161 232.645756 
+L 332.143327 232.645756 
+L 332.143327 113.851528 
+L 300.89161 113.851528 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_9">
+    <path d="M 351.297605 232.645756 
+L 382.549321 232.645756 
+L 382.549321 31.898884 
+L 351.297605 31.898884 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_10">
+    <path d="M 401.703599 232.645756 
+L 432.955316 232.645756 
+L 432.955316 27.605117 
+L 401.703599 27.605117 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="capex_vs_revenue-patch_11">
+    <path d="M 29.656953 232.645756 
+L 452.16 232.645756 
+" style="fill: none; stroke: #141414; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="capex_vs_revenue-patch_12">
+    <path d="M 358.354444 232.645756 
+L 375.492482 232.645756 
+L 375.492482 200.840073 
+L 358.354444 200.840073 
+z
+" clip-path="url(#capex_vs_revenue-pf821c43e3b)" style="fill: #141414"/>
+   </g>
+   <g id="capex_vs_revenue-text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="49.365697" y="44.675247" transform="rotate(-0 49.365697 44.675247)">Capex of the five hyperscalers</text>
+   </g>
+   <g id="capex_vs_revenue-text_19">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="366.923463" y="26.689167" transform="rotate(-0 366.923463 26.689167)">6.3 : 1</text>
+   </g>
+   <g id="capex_vs_revenue-patch_13">
+    <path d="M 274.059645 120.326021 
+Q 320.113218 160.255025 366.166791 200.184029 
+" style="fill: none; stroke: #4a4d50; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="capex_vs_revenue-text_20">
+    <text style="font-size: 10.5px; font-family: var(--sans); fill: #141414" transform="translate(205.62428 102.459359)">Estimated AI revenue,</text>
+    <text style="font-size: 10.5px; font-family: var(--sans); fill: #141414" transform="translate(205.62428 114.016331)">$60bn in 2025</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="capex_vs_revenue-pf821c43e3b">
+   <rect x="29.656953" y="3.00024" width="422.503047" height="229.645516"/>
+  </clipPath>
+ </defs>
+</svg></div>
+<figcaption>Source: SEC EDGAR XBRL company facts (Microsoft, Alphabet, Amazon, Meta, Oracle; payments for property, plant and equipment); AI revenue is a single curated estimate, Derek Thompson, 2025. The latest year covers only the companies that have reported it.</figcaption>
 </figure>
-<details class="data"><summary>Data table</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Capex and estimated AI revenue by year"><table><thead><tr><th scope="col">Year</th><th scope="col" class=n>Capex, $bn</th><th scope="col" class=n>AI revenue, $bn</th><th scope="col" class=n>Capex : revenue</th></tr></thead><tbody><tr><td class="">2019</td><td class="n">71.1</td><td class="n">—</td><td class="n">—</td></tr><tr><td class="">2020</td><td class="n">94.6</td><td class="n">—</td><td class="n">—</td></tr><tr><td class="">2021</td><td class="n">127.1</td><td class="n">—</td><td class="n">—</td></tr><tr><td class="">2022</td><td class="n">155.0</td><td class="n">—</td><td class="n">—</td></tr><tr><td class="">2023</td><td class="n">149.0</td><td class="n">—</td><td class="n">—</td></tr><tr><td class="">2024</td><td class="n">224.1</td><td class="n">—</td><td class="n">—</td></tr><tr><td class="">2025</td><td class="n">378.7</td><td class="n">60</td><td class="n">6.3 : 1</td></tr><tr><td class="">2026</td><td class="n">386.8</td><td class="n">—</td><td class="n">—</td></tr></tbody></table></div></details>
-<div class="falsify"><span class="label">Falsification condition</span>
-<p>Doubt the boom if the ratio keeps widening while revenue growth stalls.</p></div>
-</section><section class="ind" aria-labelledby="h2">
-<span class="kicker">Indicator 2</span>
-<h2 id="h2">Depreciation realism</h2>
-<figure class="plate" id="fig-2">
-<div class="top"><span class="fig-no">Figure 2.</span>
-<p class="fig-title">Amazon shortened its server life from 6 to 5 years; the others hold at 5.5 years or more</p>
-<p class="measure">Disclosed useful life of servers in the latest Form 10-K, years; green marks a shortened life</p></div>
-<div class="art"><img src="charts/depreciation.png" width="1135" height="555" alt="Horizontal bars of disclosed server life by company. Amazon shortened its server life from 6 to 5 years; the others hold at 5.5 years or more."></div>
-<p class="src"><b>Source:</b> Latest Form 10-K of each company via SEC EDGAR, property and equipment note; the extracted sentence and filing URL are kept in the repository. Alphabet and Oracle disclose no figure.</p>
-</figure>
-<details class="data"><summary>Data table</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Disclosed server life by company"><table><thead><tr><th scope="col">Company</th><th scope="col" class=n>Life, years</th><th scope="col" class=n>Changed from, years</th></tr></thead><tbody><tr><td class="">Amazon</td><td class="n">5.0</td><td class="n">6</td></tr><tr><td class="">Meta</td><td class="n">5.5</td><td class="n">—</td></tr><tr><td class="">Microsoft</td><td class="n">6.0</td><td class="n">—</td></tr></tbody></table></div></details>
-<div class="falsify"><span class="label">Falsification condition</span>
-<p>Chips age like fish: watch for assumed server lives shortening toward the sceptics&rsquo; 2&ndash;3 years. Each value is extracted from the latest 10-K with its source sentence preserved.</p></div>
-</section><section class="ind" aria-labelledby="h3">
-<span class="kicker">Indicator 3</span>
-<h2 id="h3">Financing mix</h2>
-<figure class="plate" id="fig-3">
-<div class="top"><span class="fig-no">Figure 3.</span>
-<p class="fig-title">Oracle&#x27;s capex ran at 1.7 times its operating cash flow in 2026</p>
-<p class="measure">Ratio of annual capex to net cash from operating activities; above the dotted line, capex exceeds operating cash flow</p></div>
-<div class="art"><img src="charts/financing_mix.png" width="1135" height="735" alt="Line chart of capex over operating cash flow for five hyperscalers since 2019. Oracle&#x27;s capex ran at 1.7 times its operating cash flow in 2026."></div>
-<p class="src"><b>Source:</b> SEC EDGAR XBRL company facts; fiscal years; the latest year may be incomplete.</p>
-</figure>
-<details class="data"><summary>Data table</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Capex divided by operating cash flow, by company and year"><table><thead><tr><th scope="col">Company</th><th scope="col" class=n>2019</th><th scope="col" class=n>2020</th><th scope="col" class=n>2021</th><th scope="col" class=n>2022</th><th scope="col" class=n>2023</th><th scope="col" class=n>2024</th><th scope="col" class=n>2025</th><th scope="col" class=n>2026</th></tr></thead><tbody><tr><td class="">Amazon</td><td class="n">0.44</td><td class="n">0.61</td><td class="n">1.32</td><td class="n">1.36</td><td class="n">0.62</td><td class="n">0.72</td><td class="n">0.94</td><td class="n">1.28</td></tr><tr><td class="">Alphabet</td><td class="n">0.43</td><td class="n">0.34</td><td class="n">0.27</td><td class="n">0.34</td><td class="n">0.32</td><td class="n">0.42</td><td class="n">0.56</td><td class="n">—</td></tr><tr><td class="">Meta</td><td class="n">0.42</td><td class="n">0.39</td><td class="n">0.32</td><td class="n">0.62</td><td class="n">0.38</td><td class="n">0.41</td><td class="n">0.60</td><td class="n">—</td></tr><tr><td class="">Microsoft</td><td class="n">0.27</td><td class="n">0.25</td><td class="n">0.27</td><td class="n">0.27</td><td class="n">0.32</td><td class="n">0.38</td><td class="n">0.47</td><td class="n">0.63</td></tr><tr><td class="">Oracle</td><td class="n">0.11</td><td class="n">0.12</td><td class="n">0.13</td><td class="n">0.47</td><td class="n">0.51</td><td class="n">0.37</td><td class="n">1.02</td><td class="n">1.74</td></tr></tbody></table></div></details>
-<div class="falsify"><span class="label">Falsification condition</span>
-<p>A boom funded from cash flow can absorb disappointment; one funded by debt cannot. Above the dotted line, capex exceeds operating cash flow.</p></div>
-</section><section class="ind" aria-labelledby="h4">
-<span class="kicker">Indicator 4</span>
-<h2 id="h4">GPU rental spot prices</h2>
-<figure class="plate" id="fig-4">
-<div class="top"><span class="fig-no">Figure 4.</span>
-<p class="fig-title">B200 rentals cost $4.96 per GPU-hour in July, against $4.58 in June</p>
-<p class="measure">Median asking price of rentable offers, USD per GPU-hour, weekly snapshots</p></div>
-<div class="art"><img src="charts/gpu_prices.png" width="1135" height="695" alt="Line chart of median GPU rental prices by model. B200 rentals cost $4.96 per GPU-hour in July, against $4.58 in June."></div>
-<p class="src"><b>Source:</b> vast.ai public marketplace. Offers for the newest chips are few and some weeks have none, so a line stops where no offers were listed.</p>
-</figure>
-<details class="data"><summary>Data table</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Median rental price by GPU model"><table><thead><tr><th scope="col">Model</th><th scope="col">First week</th><th scope="col" class=n>First, USD/hr</th><th scope="col">Latest week</th><th scope="col" class=n>Latest, USD/hr</th><th scope="col" class=n>Weeks</th></tr></thead><tbody><tr><td class="">A100 SXM4</td><td class="">2026-11-23</td><td class="n">0.40</td><td class="">2026-11-23</td><td class="n">0.40</td><td class="n">1</td></tr><tr><td class="">B200</td><td class="">2026-06-07</td><td class="n">4.58</td><td class="">2026-07-06</td><td class="n">4.96</td><td class="n">6</td></tr><tr><td class="">H100 SXM</td><td class="">2026-06-08</td><td class="n">1.57</td><td class="">2026-07-13</td><td class="n">1.47</td><td class="n">2</td></tr><tr><td class="">H200</td><td class="">2026-06-07</td><td class="n">2.00</td><td class="">2026-07-20</td><td class="n">1.94</td><td class="n">7</td></tr><tr><td class="">RTX 4090</td><td class="">2026-06-07</td><td class="n">0.15</td><td class="">2026-12-15</td><td class="n">0.40</td><td class="n">29</td></tr></tbody></table></div></details>
-<div class="falsify"><span class="label">Falsification condition</span>
-<p>Falling rental prices for top-end chips would be the first hard evidence of overcapacity.</p></div>
+<details><summary>The numbers</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Capex and estimated AI revenue by year"><table><thead><tr><th scope="col">Year</th><th scope="col" class=n>Capex, $bn</th><th scope="col" class=n>AI revenue, $bn</th><th scope="col" class=n>Capex : revenue</th></tr></thead><tbody><tr><td>2019</td><td class=n>71.1</td><td class=n>—</td><td class=n>—</td></tr><tr><td>2020</td><td class=n>94.6</td><td class=n>—</td><td class=n>—</td></tr><tr><td>2021</td><td class=n>127.1</td><td class=n>—</td><td class=n>—</td></tr><tr><td>2022</td><td class=n>155.0</td><td class=n>—</td><td class=n>—</td></tr><tr><td>2023</td><td class=n>149.0</td><td class=n>—</td><td class=n>—</td></tr><tr><td>2024</td><td class=n>224.1</td><td class=n>—</td><td class=n>—</td></tr><tr><td>2025</td><td class=n>378.7</td><td class=n>60</td><td class=n>6.3 to 1</td></tr><tr><td>2026</td><td class=n>386.8</td><td class=n>—</td><td class=n>—</td></tr></tbody></table></div></details>
 </section>
-<section class="ind" aria-labelledby="hc"><span class="kicker">Context</span><h2 id="hc">Two macro series</h2><p>Information-processing investment and communication construction frame the macro picture; they are context, not indicators.</p><figure class="plate" id="fig-5">
-<div class="top"><span class="fig-no">Figure 5.</span>
-<p class="fig-title">Real investment in information-processing equipment stood 65% above its 2019 level in Q3 2026</p>
-<p class="measure">Real private fixed investment, information processing equipment, chained dollars, billions, seasonally adjusted annual rate</p></div>
-<div class="art"><img src="charts/fred_Y033RC1Q027SBEA.png" width="1135" height="595" alt="Line chart of Real private fixed investment: information processing equipment (chained $bn, SAAR) since 2015. Real investment in information-processing equipment stood 65% above its 2019 level in Q3 2026."></div>
-<p class="src"><b>Source:</b> FRED, Federal Reserve Bank of St. Louis, series Y033RC1Q027SBEA.</p>
-</figure><figure class="plate" id="fig-6">
-<div class="top"><span class="fig-no">Figure 6.</span>
-<p class="fig-title">Spending on communication construction stood 37% above its 2019 level in October 2026</p>
-<p class="measure">Total construction spending, communication, millions of dollars, seasonally adjusted annual rate</p></div>
-<div class="art"><img src="charts/fred_TLCOMCONS.png" width="1135" height="595" alt="Line chart of Total construction spending: communication ($mn, SAAR) since 2015. Spending on communication construction stood 37% above its 2019 level in October 2026."></div>
-<p class="src"><b>Source:</b> FRED, Federal Reserve Bank of St. Louis, series TLCOMCONS.</p>
+<section id="depr" aria-labelledby="h-depr">
+<h2 id="h-depr">2. How long the servers are assumed to last</h2>
+<p>Chips age like fish: watch for assumed server lives shortening toward the sceptics&rsquo; 2 to 3 years. Each value is extracted from the latest 10-K with its source sentence preserved.</p>
+<figure class="fig fig--scroll">
+<div class="fig__title">Amazon shortened its server life from 6 to 5 years; the others hold at 5.5 years or more<span class="label">Disclosed useful life of servers in the latest Form 10-K, years; orange marks a shortened life</span></div>
+<div class="fig__plate" data-small-type style="--fig-minw:30rem" tabindex="0" role="region" aria-label="Chart, scrolls sideways on a small screen"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460.8 194.4" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-label="Horizontal bars of disclosed server life by company. Amazon shortened its server life from 6 to 5 years; the others hold at 5.5 years or more.">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="depreciation-figure_1">
+  <g id="depreciation-patch_1">
+   <path d="M 0 194.4 
+L 460.8 194.4 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="depreciation-axes_1">
+   <g id="depreciation-patch_2">
+    <path d="M 54.727344 178.045756 
+L 449.240508 178.045756 
+L 449.240508 3.00024 
+L 54.727344 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="depreciation-matplotlib.axis_1">
+    <g id="depreciation-xtick_1">
+     <g id="depreciation-line2d_1">
+      <path d="M 54.727344 178.045756 
+L 54.727344 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_2"/>
+     <g id="depreciation-text_1">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="54.727344" y="189.190043" transform="rotate(-0 54.727344 189.190043)">0</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_2">
+     <g id="depreciation-line2d_3">
+      <path d="M 98.56214 178.045756 
+L 98.56214 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_4"/>
+     <g id="depreciation-text_2">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="98.56214" y="189.190043" transform="rotate(-0 98.56214 189.190043)">1</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_3">
+     <g id="depreciation-line2d_5">
+      <path d="M 142.396936 178.045756 
+L 142.396936 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_6"/>
+     <g id="depreciation-text_3">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="142.396936" y="189.190043" transform="rotate(-0 142.396936 189.190043)">2</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_4">
+     <g id="depreciation-line2d_7">
+      <path d="M 186.231732 178.045756 
+L 186.231732 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_8"/>
+     <g id="depreciation-text_4">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="186.231732" y="189.190043" transform="rotate(-0 186.231732 189.190043)">3</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_5">
+     <g id="depreciation-line2d_9">
+      <path d="M 230.066528 178.045756 
+L 230.066528 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_10"/>
+     <g id="depreciation-text_5">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="230.066528" y="189.190043" transform="rotate(-0 230.066528 189.190043)">4</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_6">
+     <g id="depreciation-line2d_11">
+      <path d="M 273.901324 178.045756 
+L 273.901324 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_12"/>
+     <g id="depreciation-text_6">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="273.901324" y="189.190043" transform="rotate(-0 273.901324 189.190043)">5</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_7">
+     <g id="depreciation-line2d_13">
+      <path d="M 317.73612 178.045756 
+L 317.73612 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_14"/>
+     <g id="depreciation-text_7">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="317.73612" y="189.190043" transform="rotate(-0 317.73612 189.190043)">6</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_8">
+     <g id="depreciation-line2d_15">
+      <path d="M 361.570916 178.045756 
+L 361.570916 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_16"/>
+     <g id="depreciation-text_8">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="361.570916" y="189.190043" transform="rotate(-0 361.570916 189.190043)">7</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_9">
+     <g id="depreciation-line2d_17">
+      <path d="M 405.405712 178.045756 
+L 405.405712 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_18"/>
+     <g id="depreciation-text_9">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="405.405712" y="189.190043" transform="rotate(-0 405.405712 189.190043)">8</text>
+     </g>
+    </g>
+    <g id="depreciation-xtick_10">
+     <g id="depreciation-line2d_19">
+      <path d="M 449.240508 178.045756 
+L 449.240508 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke: #dedfdb; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="depreciation-line2d_20"/>
+     <g id="depreciation-text_10">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="449.240508" y="189.190043" transform="rotate(-0 449.240508 189.190043)">9</text>
+     </g>
+    </g>
+   </g>
+   <g id="depreciation-matplotlib.axis_2">
+    <g id="depreciation-ytick_1">
+     <g id="depreciation-line2d_21"/>
+     <g id="depreciation-text_11">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="51.227344" y="62.099915" transform="rotate(-0 51.227344 62.099915)">Microsoft</text>
+     </g>
+    </g>
+    <g id="depreciation-ytick_2">
+     <g id="depreciation-line2d_22"/>
+     <g id="depreciation-text_12">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="51.227344" y="108.164524" transform="rotate(-0 51.227344 108.164524)">Meta</text>
+     </g>
+    </g>
+    <g id="depreciation-ytick_3">
+     <g id="depreciation-line2d_23"/>
+     <g id="depreciation-text_13">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="51.227344" y="154.229134" transform="rotate(-0 51.227344 154.229134)">Amazon</text>
+     </g>
+    </g>
+   </g>
+   <g id="depreciation-line2d_24">
+    <path d="M 186.231732 178.045756 
+L 186.231732 3.00024 
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: none; stroke-dasharray: 1.8,2.7; stroke-dashoffset: 0; stroke: #141414; stroke-width: 0.9"/>
+   </g>
+   <g id="depreciation-patch_3">
+    <path d="M 54.727344 71.636508 
+L 317.73612 71.636508 
+L 317.73612 44.919035 
+L 54.727344 44.919035 
+z
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: #4a4d50"/>
+   </g>
+   <g id="depreciation-patch_4">
+    <path d="M 54.727344 117.701118 
+L 295.818722 117.701118 
+L 295.818722 90.983644 
+L 54.727344 90.983644 
+z
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: #4a4d50"/>
+   </g>
+   <g id="depreciation-patch_5">
+    <path d="M 54.727344 163.765727 
+L 273.901324 163.765727 
+L 273.901324 137.048254 
+L 54.727344 137.048254 
+z
+" clip-path="url(#depreciation-p1cc3453da1)" style="fill: #ee7a3c"/>
+   </g>
+   <g id="depreciation-text_14">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="322.996295" y="60.995057" transform="rotate(-0 322.996295 60.995057)">6 years</text>
+   </g>
+   <g id="depreciation-text_15">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="301.078897" y="107.059666" transform="rotate(-0 301.078897 107.059666)">5.5 years</text>
+   </g>
+   <g id="depreciation-text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="279.161499" y="153.124276" transform="rotate(-0 279.161499 153.124276)">6 → 5 years</text>
+   </g>
+   <g id="depreciation-text_17">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="190.231732" y="37.962752" transform="rotate(-0 190.231732 37.962752)">Sceptics: 2 to 3 years</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="depreciation-p1cc3453da1">
+   <rect x="54.727344" y="3.00024" width="394.513164" height="175.045516"/>
+  </clipPath>
+ </defs>
+</svg></div>
+<figcaption>Source: Latest Form 10-K of each company via SEC EDGAR, property and equipment note; the extracted sentence and filing URL are kept in the repository. Alphabet and Oracle disclose no figure.</figcaption>
+</figure>
+<details><summary>The numbers</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Disclosed server life by company"><table><thead><tr><th scope="col">Company</th><th scope="col" class=n>Life, years</th><th scope="col" class=n>Changed from, years</th></tr></thead><tbody><tr><td>Amazon</td><td class=n>5.0</td><td class=n>6</td></tr><tr><td>Meta</td><td class=n>5.5</td><td class=n>—</td></tr><tr><td>Microsoft</td><td class=n>6.0</td><td class=n>—</td></tr></tbody></table></div></details>
+</section>
+<section id="fin" aria-labelledby="h-fin">
+<h2 id="h-fin">3. Cash flow or debt</h2>
+<p>A boom funded from cash flow can absorb disappointment; one funded by debt cannot. Above the dotted line, capital spending exceeds operating cash flow.</p>
+<figure class="fig fig--scroll">
+<div class="fig__title">Oracle&#x27;s capex ran at 1.7 times its operating cash flow in 2026<span class="label">Ratio of annual capex to net cash from operating activities; above the dotted line, capex exceeds operating cash flow</span></div>
+<div class="fig__plate" data-small-type style="--fig-minw:30rem" tabindex="0" role="region" aria-label="Chart, scrolls sideways on a small screen"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460.8 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-label="Line chart of capex over operating cash flow for five hyperscalers since 2019. Oracle&#x27;s capex ran at 1.7 times its operating cash flow in 2026.">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="financing_mix-figure_1">
+  <g id="financing_mix-patch_1">
+   <path d="M 0 259.2 
+L 460.8 259.2 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="financing_mix-axes_1">
+   <g id="financing_mix-patch_2">
+    <path d="M 32.573984 239.845756 
+L 452.16 239.845756 
+L 452.16 3.00024 
+L 32.573984 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="financing_mix-matplotlib.axis_1">
+    <g id="financing_mix-xtick_1">
+     <g id="financing_mix-line2d_1">
+      <defs>
+       <path id="financing_mix-md7a688f5ad" d="M 0 0 
+L 0 3 
+" style="stroke: #141414; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="42.623949" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_1">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="42.623949" y="253.990043" transform="rotate(-0 42.623949 253.990043)">2019</text>
+     </g>
+    </g>
+    <g id="financing_mix-xtick_2">
+     <g id="financing_mix-line2d_2">
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="92.873771" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_2">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="92.873771" y="253.990043" transform="rotate(-0 92.873771 253.990043)">2020</text>
+     </g>
+    </g>
+    <g id="financing_mix-xtick_3">
+     <g id="financing_mix-line2d_3">
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="143.123593" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_3">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="143.123593" y="253.990043" transform="rotate(-0 143.123593 253.990043)">2021</text>
+     </g>
+    </g>
+    <g id="financing_mix-xtick_4">
+     <g id="financing_mix-line2d_4">
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="193.373416" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_4">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="193.373416" y="253.990043" transform="rotate(-0 193.373416 253.990043)">2022</text>
+     </g>
+    </g>
+    <g id="financing_mix-xtick_5">
+     <g id="financing_mix-line2d_5">
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="243.623238" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_5">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="243.623238" y="253.990043" transform="rotate(-0 243.623238 253.990043)">2023</text>
+     </g>
+    </g>
+    <g id="financing_mix-xtick_6">
+     <g id="financing_mix-line2d_6">
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="293.87306" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_6">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="293.87306" y="253.990043" transform="rotate(-0 293.87306 253.990043)">2024</text>
+     </g>
+    </g>
+    <g id="financing_mix-xtick_7">
+     <g id="financing_mix-line2d_7">
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="344.122882" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_7">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="344.122882" y="253.990043" transform="rotate(-0 344.122882 253.990043)">2025</text>
+     </g>
+    </g>
+    <g id="financing_mix-xtick_8">
+     <g id="financing_mix-line2d_8">
+      <g>
+       <use xlink:href="#financing_mix-md7a688f5ad" x="394.372704" y="239.845756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="financing_mix-text_8">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="394.372704" y="253.990043" transform="rotate(-0 394.372704 253.990043)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="financing_mix-matplotlib.axis_2">
+    <g id="financing_mix-ytick_1">
+     <g id="financing_mix-line2d_9">
+      <path d="M 32.573984 239.845756 
+L 452.16 239.845756 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_10"/>
+     <g id="financing_mix-text_9">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="243.6679" transform="rotate(-0 29.073984 243.6679)">0.00</text>
+     </g>
+    </g>
+    <g id="financing_mix-ytick_2">
+     <g id="financing_mix-line2d_11">
+      <path d="M 32.573984 208.92759 
+L 452.16 208.92759 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_12"/>
+     <g id="financing_mix-text_10">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="212.749734" transform="rotate(-0 29.073984 212.749734)">0.25</text>
+     </g>
+    </g>
+    <g id="financing_mix-ytick_3">
+     <g id="financing_mix-line2d_13">
+      <path d="M 32.573984 178.009425 
+L 452.16 178.009425 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_14"/>
+     <g id="financing_mix-text_11">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="181.831568" transform="rotate(-0 29.073984 181.831568)">0.50</text>
+     </g>
+    </g>
+    <g id="financing_mix-ytick_4">
+     <g id="financing_mix-line2d_15">
+      <path d="M 32.573984 147.091259 
+L 452.16 147.091259 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_16"/>
+     <g id="financing_mix-text_12">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="150.913403" transform="rotate(-0 29.073984 150.913403)">0.75</text>
+     </g>
+    </g>
+    <g id="financing_mix-ytick_5">
+     <g id="financing_mix-line2d_17">
+      <path d="M 32.573984 116.173094 
+L 452.16 116.173094 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_18"/>
+     <g id="financing_mix-text_13">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="119.995237" transform="rotate(-0 29.073984 119.995237)">1.00</text>
+     </g>
+    </g>
+    <g id="financing_mix-ytick_6">
+     <g id="financing_mix-line2d_19">
+      <path d="M 32.573984 85.254928 
+L 452.16 85.254928 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_20"/>
+     <g id="financing_mix-text_14">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="89.077071" transform="rotate(-0 29.073984 89.077071)">1.25</text>
+     </g>
+    </g>
+    <g id="financing_mix-ytick_7">
+     <g id="financing_mix-line2d_21">
+      <path d="M 32.573984 54.336762 
+L 452.16 54.336762 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_22"/>
+     <g id="financing_mix-text_15">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="58.158906" transform="rotate(-0 29.073984 58.158906)">1.50</text>
+     </g>
+    </g>
+    <g id="financing_mix-ytick_8">
+     <g id="financing_mix-line2d_23">
+      <path d="M 32.573984 23.418597 
+L 452.16 23.418597 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="financing_mix-line2d_24"/>
+     <g id="financing_mix-text_16">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="29.073984" y="27.24074" transform="rotate(-0 29.073984 27.24074)">1.75</text>
+     </g>
+    </g>
+   </g>
+   <g id="financing_mix-line2d_25">
+    <path d="M 32.573984 116.173094 
+L 452.16 116.173094 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke-dasharray: 0.8,2.4; stroke-dashoffset: 0; stroke: #4a4d50; stroke-width: 0.8"/>
+   </g>
+   <g id="financing_mix-line2d_26">
+    <path d="M 42.623949 186.419166 
+L 92.873771 197.549705 
+L 143.123593 206.57781 
+L 193.373416 197.30236 
+L 243.623238 200.641522 
+L 293.87306 188.02691 
+L 344.122882 171.207428 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #666a6d; stroke-opacity: 0.55; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="financing_mix-line2d_27">
+    <path d="M 42.623949 185.67713 
+L 92.873771 164.652777 
+L 143.123593 76.845187 
+L 193.373416 71.527262 
+L 243.623238 163.045033 
+L 293.87306 151.29613 
+L 344.122882 122.97509 
+L 394.372704 81.668421 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #141414; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="financing_mix-line2d_28">
+    <path d="M 42.623949 206.825155 
+L 92.873771 208.4329 
+L 143.123593 206.57781 
+L 193.373416 206.701483 
+L 243.623238 200.146831 
+L 293.87306 193.468508 
+L 344.122882 181.224914 
+L 394.372704 161.437288 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke-dasharray: 10.5,6; stroke-dashoffset: 0; stroke: #4a4d50; stroke-width: 1.5"/>
+   </g>
+   <g id="financing_mix-line2d_29">
+    <path d="M 42.623949 188.397928 
+L 92.873771 191.489745 
+L 143.123593 199.775813 
+L 193.373416 162.797687 
+L 243.623238 192.479126 
+L 293.87306 189.38731 
+L 344.122882 165.394813 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke-dasharray: 3,6; stroke-dashoffset: 0; stroke: #666a6d; stroke-width: 1.5"/>
+   </g>
+   <g id="financing_mix-patch_3">
+    <path d="M 32.573984 239.845756 
+L 452.16 239.845756 
+" style="fill: none; stroke: #141414; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="financing_mix-line2d_30">
+    <path d="M 42.623949 225.747073 
+L 92.873771 225.128709 
+L 143.123593 223.273619 
+L 193.373416 181.348587 
+L 243.623238 177.143716 
+L 293.87306 194.334216 
+L 344.122882 113.823313 
+L 394.372704 24.531651 
+" clip-path="url(#financing_mix-p1fd19e70a8)" style="fill: none; stroke: #ee7a3c; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="financing_mix-text_17">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #4a4d50" x="231.060782" y="109.963377" transform="rotate(-0 231.060782 109.963377)">Capex = cash flow</text>
+   </g>
+   <g id="financing_mix-text_18">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="350.122882" y="173.924714" transform="rotate(-0 350.122882 173.924714)">Alphabet</text>
+   </g>
+   <g id="financing_mix-text_19">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="350.122882" y="160.799714" transform="rotate(-0 350.122882 160.799714)">Meta</text>
+   </g>
+   <g id="financing_mix-text_20">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="400.372704" y="147.674714" transform="rotate(-0 400.372704 147.674714)">Microsoft</text>
+   </g>
+   <g id="financing_mix-text_21">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="400.372704" y="84.385706" transform="rotate(-0 400.372704 84.385706)">Amazon</text>
+   </g>
+   <g id="financing_mix-text_22">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="400.372704" y="27.248936" transform="rotate(-0 400.372704 27.248936)">Oracle</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="financing_mix-p1fd19e70a8">
+   <rect x="32.573984" y="3.00024" width="419.586016" height="236.845516"/>
+  </clipPath>
+ </defs>
+</svg></div>
+<figcaption>Source: SEC EDGAR XBRL company facts; fiscal years; the latest year may be incomplete.</figcaption>
+</figure>
+<details><summary>The numbers</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Capex divided by operating cash flow, by company and year"><table><thead><tr><th scope="col">Company</th><th scope="col" class=n>2019</th><th scope="col" class=n>2020</th><th scope="col" class=n>2021</th><th scope="col" class=n>2022</th><th scope="col" class=n>2023</th><th scope="col" class=n>2024</th><th scope="col" class=n>2025</th><th scope="col" class=n>2026</th></tr></thead><tbody><tr><td>Amazon</td><td class=n>0.44</td><td class=n>0.61</td><td class=n>1.32</td><td class=n>1.36</td><td class=n>0.62</td><td class=n>0.72</td><td class=n>0.94</td><td class=n>1.28</td></tr><tr><td>Alphabet</td><td class=n>0.43</td><td class=n>0.34</td><td class=n>0.27</td><td class=n>0.34</td><td class=n>0.32</td><td class=n>0.42</td><td class=n>0.56</td><td class=n>—</td></tr><tr><td>Meta</td><td class=n>0.42</td><td class=n>0.39</td><td class=n>0.32</td><td class=n>0.62</td><td class=n>0.38</td><td class=n>0.41</td><td class=n>0.60</td><td class=n>—</td></tr><tr><td>Microsoft</td><td class=n>0.27</td><td class=n>0.25</td><td class=n>0.27</td><td class=n>0.27</td><td class=n>0.32</td><td class=n>0.38</td><td class=n>0.47</td><td class=n>0.63</td></tr><tr><td>Oracle</td><td class=n>0.11</td><td class=n>0.12</td><td class=n>0.13</td><td class=n>0.47</td><td class=n>0.51</td><td class=n>0.37</td><td class=n>1.02</td><td class=n>1.74</td></tr></tbody></table></div></details>
+</section>
+<section id="gpu" aria-labelledby="h-gpu">
+<h2 id="h-gpu">4. The rental price of a chip</h2>
+<p>Falling rental prices for top-end chips would be the first hard evidence of overcapacity.</p>
+<figure class="fig fig--scroll">
+<div class="fig__title">B200 rentals cost $4.96 per GPU-hour in July, against $4.58 in June<span class="label">Median asking price of rentable offers, USD per GPU-hour, weekly snapshots</span></div>
+<div class="fig__plate" data-small-type style="--fig-minw:30rem" tabindex="0" role="region" aria-label="Chart, scrolls sideways on a small screen"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460.8 244.8" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-label="Line chart of median GPU rental prices by model. B200 rentals cost $4.96 per GPU-hour in July, against $4.58 in June.">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="gpu_prices-figure_1">
+  <g id="gpu_prices-patch_1">
+   <path d="M 0 244.8 
+L 460.8 244.8 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="gpu_prices-axes_1">
+   <g id="gpu_prices-patch_2">
+    <path d="M 17.978984 225.445756 
+L 440.290203 225.445756 
+L 440.290203 3.00024 
+L 17.978984 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="gpu_prices-matplotlib.axis_1">
+    <g id="gpu_prices-xtick_1">
+     <g id="gpu_prices-line2d_1">
+      <defs>
+       <path id="gpu_prices-md7a688f5ad" d="M 0 0 
+L 0 3 
+" style="stroke: #141414; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#gpu_prices-md7a688f5ad" x="72.470755" y="225.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gpu_prices-text_1">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="72.470755" y="239.590043" transform="rotate(-0 72.470755 239.590043)">Jul 2026</text>
+     </g>
+    </g>
+    <g id="gpu_prices-xtick_2">
+     <g id="gpu_prices-line2d_2">
+      <g>
+       <use xlink:href="#gpu_prices-md7a688f5ad" x="132.800929" y="225.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gpu_prices-text_2">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="132.800929" y="239.590043" transform="rotate(-0 132.800929 239.590043)">Aug 2026</text>
+     </g>
+    </g>
+    <g id="gpu_prices-xtick_3">
+     <g id="gpu_prices-line2d_3">
+      <g>
+       <use xlink:href="#gpu_prices-md7a688f5ad" x="193.131103" y="225.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gpu_prices-text_3">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="193.131103" y="239.590043" transform="rotate(-0 193.131103 239.590043)">Sep 2026</text>
+     </g>
+    </g>
+    <g id="gpu_prices-xtick_4">
+     <g id="gpu_prices-line2d_4">
+      <g>
+       <use xlink:href="#gpu_prices-md7a688f5ad" x="251.515142" y="225.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gpu_prices-text_4">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="251.515142" y="239.590043" transform="rotate(-0 251.515142 239.590043)">Oct 2026</text>
+     </g>
+    </g>
+    <g id="gpu_prices-xtick_5">
+     <g id="gpu_prices-line2d_5">
+      <g>
+       <use xlink:href="#gpu_prices-md7a688f5ad" x="311.845316" y="225.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gpu_prices-text_5">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="311.845316" y="239.590043" transform="rotate(-0 311.845316 239.590043)">Nov 2026</text>
+     </g>
+    </g>
+    <g id="gpu_prices-xtick_6">
+     <g id="gpu_prices-line2d_6">
+      <g>
+       <use xlink:href="#gpu_prices-md7a688f5ad" x="370.229356" y="225.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gpu_prices-text_6">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="370.229356" y="239.590043" transform="rotate(-0 370.229356 239.590043)">Dec 2026</text>
+     </g>
+    </g>
+    <g id="gpu_prices-xtick_7">
+     <g id="gpu_prices-line2d_7">
+      <g>
+       <use xlink:href="#gpu_prices-md7a688f5ad" x="430.55953" y="225.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="gpu_prices-text_7">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="430.55953" y="239.590043" transform="rotate(-0 430.55953 239.590043)">Jan 2027</text>
+     </g>
+    </g>
+   </g>
+   <g id="gpu_prices-matplotlib.axis_2">
+    <g id="gpu_prices-ytick_1">
+     <g id="gpu_prices-line2d_8">
+      <path d="M 17.978984 225.445756 
+L 440.290203 225.445756 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gpu_prices-line2d_9"/>
+     <g id="gpu_prices-text_8">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="14.478984" y="229.2679" transform="rotate(-0 14.478984 229.2679)">0</text>
+     </g>
+    </g>
+    <g id="gpu_prices-ytick_2">
+     <g id="gpu_prices-line2d_10">
+      <path d="M 17.978984 184.710265 
+L 440.290203 184.710265 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gpu_prices-line2d_11"/>
+     <g id="gpu_prices-text_9">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="14.478984" y="188.532409" transform="rotate(-0 14.478984 188.532409)">1</text>
+     </g>
+    </g>
+    <g id="gpu_prices-ytick_3">
+     <g id="gpu_prices-line2d_12">
+      <path d="M 17.978984 143.974775 
+L 440.290203 143.974775 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gpu_prices-line2d_13"/>
+     <g id="gpu_prices-text_10">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="14.478984" y="147.796918" transform="rotate(-0 14.478984 147.796918)">2</text>
+     </g>
+    </g>
+    <g id="gpu_prices-ytick_4">
+     <g id="gpu_prices-line2d_14">
+      <path d="M 17.978984 103.239284 
+L 440.290203 103.239284 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gpu_prices-line2d_15"/>
+     <g id="gpu_prices-text_11">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="14.478984" y="107.061428" transform="rotate(-0 14.478984 107.061428)">3</text>
+     </g>
+    </g>
+    <g id="gpu_prices-ytick_5">
+     <g id="gpu_prices-line2d_16">
+      <path d="M 17.978984 62.503793 
+L 440.290203 62.503793 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gpu_prices-line2d_17"/>
+     <g id="gpu_prices-text_12">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="14.478984" y="66.325937" transform="rotate(-0 14.478984 66.325937)">4</text>
+     </g>
+    </g>
+    <g id="gpu_prices-ytick_6">
+     <g id="gpu_prices-line2d_18">
+      <path d="M 17.978984 21.768303 
+L 440.290203 21.768303 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="gpu_prices-line2d_19"/>
+     <g id="gpu_prices-text_13">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="14.478984" y="25.590446" transform="rotate(-0 14.478984 25.590446)">5</text>
+     </g>
+    </g>
+   </g>
+   <g id="gpu_prices-line2d_20">
+    <path d="M 354.660279 209.127119 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #666a6d; stroke-opacity: 0.55; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="gpu_prices-line2d_21">
+    <path d="M 25.763523 143.921819 
+L 27.709658 143.767024 
+L 41.3326 141.049966 
+L 54.955543 146.378169 
+L 68.578485 124.218062 
+L 95.82437 146.484081 
+L 109.447313 146.532964 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #141414; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="gpu_prices-line2d_22">
+    <path d="M 27.709658 161.560286 
+L 95.82437 165.654203 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke-dasharray: 10.5,6; stroke-dashoffset: 0; stroke: #4a4d50; stroke-width: 1.5"/>
+   </g>
+   <g id="gpu_prices-line2d_23">
+    <path d="M 25.763523 219.266182 
+L 27.709658 219.266182 
+L 41.3326 219.946465 
+L 54.955543 219.946465 
+L 68.578485 218.565532 
+L 82.201428 218.565532 
+L 95.82437 218.044117 
+L 109.447313 219.245814 
+L 123.070255 218.565532 
+L 136.693198 216.671331 
+L 150.316141 216.671331 
+L 163.939083 219.938318 
+L 177.562026 219.979053 
+L 191.184968 220.243834 
+L 204.807911 220.243834 
+L 218.430853 221.04225 
+L 232.053796 221.04225 
+L 245.676738 220.785616 
+L 259.299681 220.512688 
+L 272.922623 214.944147 
+L 286.545566 220.496394 
+L 300.168509 220.512688 
+L 313.791451 220.512688 
+L 327.414394 220.769322 
+L 341.037336 221.05447 
+L 354.660279 220.520835 
+L 368.283221 220.528982 
+L 381.906164 220.528982 
+L 397.475241 209.090457 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke-dasharray: 3,6; stroke-dashoffset: 0; stroke: #666a6d; stroke-width: 1.5"/>
+   </g>
+   <g id="gpu_prices-patch_3">
+    <path d="M 17.978984 225.445756 
+L 440.290203 225.445756 
+" style="fill: none; stroke: #141414; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="gpu_prices-line2d_24">
+    <path d="M 25.763523 38.799811 
+L 27.709658 38.869062 
+L 41.3326 63.424415 
+L 54.955543 63.424415 
+L 68.578485 48.360431 
+L 82.201428 23.22256 
+" clip-path="url(#gpu_prices-pd9c9c73cbe)" style="fill: none; stroke: #ee7a3c; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="gpu_prices-text_14">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="360.660279" y="211.844404" transform="rotate(-0 360.660279 211.844404)">A100 SXM4</text>
+   </g>
+   <g id="gpu_prices-text_15">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="403.475241" y="198.719404" transform="rotate(-0 403.475241 198.719404)">RTX 4090</text>
+   </g>
+   <g id="gpu_prices-text_16">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="101.82437" y="168.371488" transform="rotate(-0 101.82437 168.371488)">H100 SXM</text>
+   </g>
+   <g id="gpu_prices-text_17">
+    <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="115.447313" y="149.250249" transform="rotate(-0 115.447313 149.250249)">H200</text>
+   </g>
+   <g id="gpu_prices-text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: var(--sans); text-anchor: start; fill: #141414" x="88.201428" y="25.939845" transform="rotate(-0 88.201428 25.939845)">B200</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="gpu_prices-pd9c9c73cbe">
+   <rect x="17.978984" y="3.00024" width="422.311219" height="222.445516"/>
+  </clipPath>
+ </defs>
+</svg></div>
+<figcaption>Source: vast.ai public marketplace. Offers for the newest chips are few and some weeks have none, so a line stops where no offers were listed.</figcaption>
+</figure>
+<details><summary>The numbers</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Median rental price by GPU model"><table><thead><tr><th scope="col">Model</th><th scope="col">First week</th><th scope="col" class=n>First, USD/hr</th><th scope="col">Latest week</th><th scope="col" class=n>Latest, USD/hr</th><th scope="col" class=n>Weeks</th></tr></thead><tbody><tr><td>A100 SXM4</td><td>2026-11-23</td><td class=n>0.40</td><td>2026-11-23</td><td class=n>0.40</td><td class=n>1</td></tr><tr><td>B200</td><td>2026-06-07</td><td class=n>4.58</td><td>2026-07-06</td><td class=n>4.96</td><td class=n>6</td></tr><tr><td>H100 SXM</td><td>2026-06-08</td><td class=n>1.57</td><td>2026-07-13</td><td class=n>1.47</td><td class=n>2</td></tr><tr><td>H200</td><td>2026-06-07</td><td class=n>2.00</td><td>2026-07-20</td><td class=n>1.94</td><td class=n>7</td></tr><tr><td>RTX 4090</td><td>2026-06-07</td><td class=n>0.15</td><td>2026-12-15</td><td class=n>0.40</td><td class=n>29</td></tr></tbody></table></div></details>
+</section>
+<section id="context" aria-labelledby="h-context"><h2 id="h-context">Two macro series</h2>
+<p>Information-processing investment and communication construction frame the macro picture; they are context, not indicators.</p>
+<figure class="fig fig--scroll">
+<div class="fig__title">Real investment in information-processing equipment stood 66% above its 2019 level in Q3 2026<span class="label">Real private fixed investment, information processing equipment, chained dollars, billions, seasonally adjusted annual rate</span></div>
+<div class="fig__plate" data-small-type style="--fig-minw:30rem" tabindex="0" role="region" aria-label="Chart, scrolls sideways on a small screen"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460.8 208.8" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-label="Line chart of Real private fixed investment: information processing equipment (chained $bn, SAAR) since 2015. Real investment in information-processing equipment stood 66% above its 2019 level in Q3 2026.">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="fred_Y033RC1Q027SBEA-figure_1">
+  <g id="fred_Y033RC1Q027SBEA-patch_1">
+   <path d="M 0 208.8 
+L 460.8 208.8 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="fred_Y033RC1Q027SBEA-axes_1">
+   <g id="fred_Y033RC1Q027SBEA-patch_2">
+    <path d="M 38.412969 189.445756 
+L 452.16 189.445756 
+L 452.16 3.00024 
+L 38.412969 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="fred_Y033RC1Q027SBEA-matplotlib.axis_1">
+    <g id="fred_Y033RC1Q027SBEA-xtick_1">
+     <g id="fred_Y033RC1Q027SBEA-line2d_1">
+      <defs>
+       <path id="fred_Y033RC1Q027SBEA-md7a688f5ad" d="M 0 0 
+L 0 3 
+" style="stroke: #141414; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#fred_Y033RC1Q027SBEA-md7a688f5ad" x="89.915243" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-text_1">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="89.915243" y="203.590043" transform="rotate(-0 89.915243 203.590043)">2016</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-xtick_2">
+     <g id="fred_Y033RC1Q027SBEA-line2d_2">
+      <g>
+       <use xlink:href="#fred_Y033RC1Q027SBEA-md7a688f5ad" x="155.396003" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-text_2">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="155.396003" y="203.590043" transform="rotate(-0 155.396003 203.590043)">2018</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-xtick_3">
+     <g id="fred_Y033RC1Q027SBEA-line2d_3">
+      <g>
+       <use xlink:href="#fred_Y033RC1Q027SBEA-md7a688f5ad" x="220.787185" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-text_3">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="220.787185" y="203.590043" transform="rotate(-0 220.787185 203.590043)">2020</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-xtick_4">
+     <g id="fred_Y033RC1Q027SBEA-line2d_4">
+      <g>
+       <use xlink:href="#fred_Y033RC1Q027SBEA-md7a688f5ad" x="286.267945" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-text_4">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="286.267945" y="203.590043" transform="rotate(-0 286.267945 203.590043)">2022</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-xtick_5">
+     <g id="fred_Y033RC1Q027SBEA-line2d_5">
+      <g>
+       <use xlink:href="#fred_Y033RC1Q027SBEA-md7a688f5ad" x="351.659127" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-text_5">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="351.659127" y="203.590043" transform="rotate(-0 351.659127 203.590043)">2024</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-xtick_6">
+     <g id="fred_Y033RC1Q027SBEA-line2d_6">
+      <g>
+       <use xlink:href="#fred_Y033RC1Q027SBEA-md7a688f5ad" x="417.139887" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-text_6">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="417.139887" y="203.590043" transform="rotate(-0 417.139887 203.590043)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="fred_Y033RC1Q027SBEA-matplotlib.axis_2">
+    <g id="fred_Y033RC1Q027SBEA-ytick_1">
+     <g id="fred_Y033RC1Q027SBEA-line2d_7">
+      <path d="M 38.412969 189.445756 
+L 452.16 189.445756 
+" clip-path="url(#fred_Y033RC1Q027SBEA-p1b6819c063)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-line2d_8"/>
+     <g id="fred_Y033RC1Q027SBEA-text_7">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="34.912969" y="193.2679" transform="rotate(-0 34.912969 193.2679)">0</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-ytick_2">
+     <g id="fred_Y033RC1Q027SBEA-line2d_9">
+      <path d="M 38.412969 148.220958 
+L 452.16 148.220958 
+" clip-path="url(#fred_Y033RC1Q027SBEA-p1b6819c063)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-line2d_10"/>
+     <g id="fred_Y033RC1Q027SBEA-text_8">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="34.912969" y="152.043101" transform="rotate(-0 34.912969 152.043101)">500</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-ytick_3">
+     <g id="fred_Y033RC1Q027SBEA-line2d_11">
+      <path d="M 38.412969 106.996159 
+L 452.16 106.996159 
+" clip-path="url(#fred_Y033RC1Q027SBEA-p1b6819c063)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-line2d_12"/>
+     <g id="fred_Y033RC1Q027SBEA-text_9">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="34.912969" y="110.818303" transform="rotate(-0 34.912969 110.818303)">1,000</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-ytick_4">
+     <g id="fred_Y033RC1Q027SBEA-line2d_13">
+      <path d="M 38.412969 65.771361 
+L 452.16 65.771361 
+" clip-path="url(#fred_Y033RC1Q027SBEA-p1b6819c063)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-line2d_14"/>
+     <g id="fred_Y033RC1Q027SBEA-text_10">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="34.912969" y="69.593504" transform="rotate(-0 34.912969 69.593504)">1,500</text>
+     </g>
+    </g>
+    <g id="fred_Y033RC1Q027SBEA-ytick_5">
+     <g id="fred_Y033RC1Q027SBEA-line2d_15">
+      <path d="M 38.412969 24.546562 
+L 452.16 24.546562 
+" clip-path="url(#fred_Y033RC1Q027SBEA-p1b6819c063)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_Y033RC1Q027SBEA-line2d_16"/>
+     <g id="fred_Y033RC1Q027SBEA-text_11">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="34.912969" y="28.368706" transform="rotate(-0 34.912969 28.368706)">2,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="fred_Y033RC1Q027SBEA-patch_3">
+    <path d="M 38.412969 189.445756 
+L 452.16 189.445756 
+" style="fill: none; stroke: #141414; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fred_Y033RC1Q027SBEA-line2d_17">
+    <path d="M 57.219652 95.518021 
+L 65.281579 95.320637 
+L 73.433082 94.164941 
+L 81.674163 95.456761 
+L 89.915243 96.074556 
+L 98.066747 97.360275 
+L 106.21825 97.682405 
+L 114.459331 97.363738 
+L 122.700411 96.582198 
+L 130.762338 94.857435 
+L 138.913842 93.339208 
+L 147.154922 90.453555 
+L 155.396003 88.81223 
+L 163.457929 88.690452 
+L 171.609433 88.271361 
+L 179.850513 87.141802 
+L 188.091594 86.396622 
+L 196.153521 85.300949 
+L 204.305024 87.064381 
+L 212.546105 89.773922 
+L 220.787185 94.694844 
+L 228.938689 105.496566 
+L 237.090192 97.016625 
+L 245.331273 93.67519 
+L 253.572353 91.54123 
+L 261.63428 89.642745 
+L 269.785784 91.44229 
+L 278.026864 90.095064 
+L 286.267945 85.568498 
+L 294.329871 83.351016 
+L 302.481375 80.416965 
+L 310.722455 77.344234 
+L 318.963536 74.461218 
+L 327.025462 70.996357 
+L 335.176966 70.676205 
+L 343.418047 69.133243 
+L 351.659127 68.380396 
+L 359.810631 65.918451 
+L 367.962134 62.213083 
+L 376.203215 62.953728 
+L 384.444295 56.69465 
+L 392.506222 53.271177 
+L 400.657726 48.458594 
+L 408.898806 44.822485 
+L 417.139887 37.998379 
+L 425.201813 30.935087 
+L 433.353317 19.949832 
+" clip-path="url(#fred_Y033RC1Q027SBEA-p1b6819c063)" style="fill: none; stroke: #ee7a3c; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="fred_Y033RC1Q027SBEA-p1b6819c063">
+   <rect x="38.412969" y="3.00024" width="413.747031" height="186.445516"/>
+  </clipPath>
+ </defs>
+</svg></div>
+<figcaption>Source: FRED, Federal Reserve Bank of St. Louis, series Y033RC1Q027SBEA.</figcaption>
+</figure>
+<figure class="fig fig--scroll">
+<div class="fig__title">Spending on communication construction stood 37% above its 2019 level in October 2026<span class="label">Total construction spending, communication, millions of dollars, seasonally adjusted annual rate</span></div>
+<div class="fig__plate" data-small-type style="--fig-minw:30rem" tabindex="0" role="region" aria-label="Chart, scrolls sideways on a small screen"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460.8 208.8" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-label="Line chart of Total construction spending: communication ($mn, SAAR) since 2015. Spending on communication construction stood 37% above its 2019 level in October 2026.">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="fred_TLCOMCONS-figure_1">
+  <g id="fred_TLCOMCONS-patch_1">
+   <path d="M 0 208.8 
+L 460.8 208.8 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="fred_TLCOMCONS-axes_1">
+   <g id="fred_TLCOMCONS-patch_2">
+    <path d="M 50.090938 189.445756 
+L 452.16 189.445756 
+L 452.16 3.00024 
+L 50.090938 3.00024 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="fred_TLCOMCONS-matplotlib.axis_1">
+    <g id="fred_TLCOMCONS-xtick_1">
+     <g id="fred_TLCOMCONS-line2d_1">
+      <defs>
+       <path id="fred_TLCOMCONS-md7a688f5ad" d="M 0 0 
+L 0 3 
+" style="stroke: #141414; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#fred_TLCOMCONS-md7a688f5ad" x="99.45835" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_TLCOMCONS-text_1">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="99.45835" y="203.590043" transform="rotate(-0 99.45835 203.590043)">2016</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-xtick_2">
+     <g id="fred_TLCOMCONS-line2d_2">
+      <g>
+       <use xlink:href="#fred_TLCOMCONS-md7a688f5ad" x="161.726625" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_TLCOMCONS-text_2">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="161.726625" y="203.590043" transform="rotate(-0 161.726625 203.590043)">2018</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-xtick_3">
+     <g id="fred_TLCOMCONS-line2d_3">
+      <g>
+       <use xlink:href="#fred_TLCOMCONS-md7a688f5ad" x="223.909718" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_TLCOMCONS-text_3">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="223.909718" y="203.590043" transform="rotate(-0 223.909718 203.590043)">2020</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-xtick_4">
+     <g id="fred_TLCOMCONS-line2d_4">
+      <g>
+       <use xlink:href="#fred_TLCOMCONS-md7a688f5ad" x="286.177993" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_TLCOMCONS-text_4">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="286.177993" y="203.590043" transform="rotate(-0 286.177993 203.590043)">2022</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-xtick_5">
+     <g id="fred_TLCOMCONS-line2d_5">
+      <g>
+       <use xlink:href="#fred_TLCOMCONS-md7a688f5ad" x="348.361086" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_TLCOMCONS-text_5">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="348.361086" y="203.590043" transform="rotate(-0 348.361086 203.590043)">2024</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-xtick_6">
+     <g id="fred_TLCOMCONS-line2d_6">
+      <g>
+       <use xlink:href="#fred_TLCOMCONS-md7a688f5ad" x="410.629361" y="189.445756" style="fill: #141414; stroke: #141414; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="fred_TLCOMCONS-text_6">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: middle; fill: #141414" x="410.629361" y="203.590043" transform="rotate(-0 410.629361 203.590043)">2026</text>
+     </g>
+    </g>
+   </g>
+   <g id="fred_TLCOMCONS-matplotlib.axis_2">
+    <g id="fred_TLCOMCONS-ytick_1">
+     <g id="fred_TLCOMCONS-line2d_7">
+      <path d="M 50.090938 189.445756 
+L 452.16 189.445756 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_TLCOMCONS-line2d_8"/>
+     <g id="fred_TLCOMCONS-text_7">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="46.590938" y="193.2679" transform="rotate(-0 46.590938 193.2679)">0</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-ytick_2">
+     <g id="fred_TLCOMCONS-line2d_9">
+      <path d="M 50.090938 162.241968 
+L 452.16 162.241968 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_TLCOMCONS-line2d_10"/>
+     <g id="fred_TLCOMCONS-text_8">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="46.590938" y="166.064111" transform="rotate(-0 46.590938 166.064111)">25,000</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-ytick_3">
+     <g id="fred_TLCOMCONS-line2d_11">
+      <path d="M 50.090938 135.038179 
+L 452.16 135.038179 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_TLCOMCONS-line2d_12"/>
+     <g id="fred_TLCOMCONS-text_9">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="46.590938" y="138.860323" transform="rotate(-0 46.590938 138.860323)">50,000</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-ytick_4">
+     <g id="fred_TLCOMCONS-line2d_13">
+      <path d="M 50.090938 107.834391 
+L 452.16 107.834391 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_TLCOMCONS-line2d_14"/>
+     <g id="fred_TLCOMCONS-text_10">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="46.590938" y="111.656535" transform="rotate(-0 46.590938 111.656535)">75,000</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-ytick_5">
+     <g id="fred_TLCOMCONS-line2d_15">
+      <path d="M 50.090938 80.630603 
+L 452.16 80.630603 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_TLCOMCONS-line2d_16"/>
+     <g id="fred_TLCOMCONS-text_11">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="46.590938" y="84.452746" transform="rotate(-0 46.590938 84.452746)">100,000</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-ytick_6">
+     <g id="fred_TLCOMCONS-line2d_17">
+      <path d="M 50.090938 53.426814 
+L 452.16 53.426814 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_TLCOMCONS-line2d_18"/>
+     <g id="fred_TLCOMCONS-text_12">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="46.590938" y="57.248958" transform="rotate(-0 46.590938 57.248958)">125,000</text>
+     </g>
+    </g>
+    <g id="fred_TLCOMCONS-ytick_7">
+     <g id="fred_TLCOMCONS-line2d_19">
+      <path d="M 50.090938 26.223026 
+L 452.16 26.223026 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #dedfdb; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="fred_TLCOMCONS-line2d_20"/>
+     <g id="fred_TLCOMCONS-text_13">
+      <text style="font-size: 10.5px; font-family: var(--sans); text-anchor: end; fill: #141414" x="46.590938" y="30.04517" transform="rotate(-0 46.590938 30.04517)">150,000</text>
+     </g>
+    </g>
+   </g>
+   <g id="fred_TLCOMCONS-patch_3">
+    <path d="M 50.090938 189.445756 
+L 452.16 189.445756 
+" style="fill: none; stroke: #141414; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="fred_TLCOMCONS-line2d_21">
+    <path d="M 68.366804 119.003178 
+L 71.007456 121.42758 
+L 76.033213 117.688691 
+L 78.588682 116.077139 
+L 81.229334 118.881305 
+L 83.784804 117.627755 
+L 86.425456 115.255584 
+L 89.066107 114.596165 
+L 91.621577 113.393757 
+L 94.262229 114.120642 
+L 96.817698 111.805056 
+L 99.45835 110.105363 
+L 102.099002 108.556924 
+L 104.569289 107.830038 
+L 107.209941 106.864848 
+L 109.765411 104.512264 
+L 112.406063 105.782137 
+L 117.602184 102.011692 
+L 120.242836 101.826706 
+L 122.798306 101.004064 
+L 125.438958 99.211878 
+L 127.994427 95.813581 
+L 130.635079 98.246688 
+L 133.275731 97.478453 
+L 135.660836 94.925649 
+L 138.301488 92.853809 
+L 140.856957 92.315174 
+L 143.497609 92.22921 
+L 146.053079 93.305392 
+L 148.693731 93.412031 
+L 151.334382 93.791795 
+L 153.889852 93.538256 
+L 156.530504 94.344576 
+L 159.085973 92.489278 
+L 161.726625 92.870131 
+L 164.367277 87.66115 
+L 166.752382 92.14107 
+L 169.393034 90.841817 
+L 171.948504 90.872285 
+L 174.589155 95.397907 
+L 177.144625 95.851666 
+L 182.425929 95.99095 
+L 184.981398 97.579651 
+L 187.62205 103.532928 
+L 190.17752 104.185819 
+L 192.818172 102.968177 
+L 195.458823 103.282653 
+L 197.843928 102.122684 
+L 200.48458 103.503548 
+L 203.04005 100.403404 
+L 205.680702 97.851689 
+L 208.236171 96.552436 
+L 210.876823 95.823374 
+L 213.517475 94.048599 
+L 216.072945 92.555655 
+L 218.713596 90.474021 
+L 221.269066 93.120406 
+L 223.909718 89.906006 
+L 226.55037 87.979978 
+L 229.020657 88.763447 
+L 234.216778 91.852709 
+L 236.85743 90.400027 
+L 242.053552 95.983333 
+L 244.694204 95.130222 
+L 247.249673 92.634002 
+L 249.890325 91.853798 
+L 252.445795 93.538256 
+L 255.086447 92.035519 
+L 257.727098 92.89407 
+L 260.112203 87.242211 
+L 262.752855 86.261787 
+L 265.308325 87.023493 
+L 267.948977 85.975603 
+L 273.145098 82.324855 
+L 275.78575 81.174678 
+L 278.34122 78.8308 
+L 280.981871 73.699077 
+L 283.537341 70.437887 
+L 286.177993 65.127708 
+L 288.818645 61.533543 
+L 291.20375 60.412747 
+L 293.844402 55.180915 
+L 296.399871 52.092741 
+L 299.040523 47.247202 
+L 301.595993 41.830383 
+L 304.236644 40.775965 
+L 306.877296 38.496287 
+L 309.432766 33.494055 
+L 312.073418 33.337361 
+L 314.628887 30.196955 
+L 317.269539 29.412398 
+L 319.910191 29.872686 
+L 322.295296 27.467871 
+L 324.935948 23.133764 
+L 327.491417 20.779004 
+L 330.132069 22.11743 
+L 335.328191 21.904153 
+L 337.968843 19.949832 
+L 340.524312 25.109847 
+L 343.164964 25.636512 
+L 345.720434 27.616948 
+L 348.361086 34.001133 
+L 351.001737 30.971719 
+L 353.472025 32.453782 
+L 356.112677 39.14809 
+L 358.668146 41.755301 
+L 361.308798 42.06216 
+L 363.864268 43.938133 
+L 366.504919 42.967502 
+L 369.145571 44.24608 
+L 371.701041 46.083968 
+L 374.341693 46.456116 
+L 376.897162 45.791255 
+L 379.537814 46.925109 
+L 382.178466 43.870668 
+L 384.563571 45.326614 
+L 387.204223 44.915293 
+L 389.759692 47.190618 
+L 392.400344 49.247224 
+L 394.955814 49.27334 
+L 397.596466 48.127516 
+L 400.237118 50.063338 
+L 405.433239 53.02311 
+L 407.988709 55.344137 
+L 410.629361 54.179815 
+L 413.270012 54.247281 
+L 415.655117 54.654249 
+L 418.295769 55.433366 
+L 420.851239 54.746742 
+L 423.491891 55.26035 
+L 426.04736 54.851205 
+L 428.688012 55.410515 
+L 431.328664 55.759811 
+L 433.884134 56.462757 
+L 433.884134 56.462757 
+" clip-path="url(#fred_TLCOMCONS-p764f498142)" style="fill: none; stroke: #ee7a3c; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="fred_TLCOMCONS-p764f498142">
+   <rect x="50.090938" y="3.00024" width="402.069062" height="186.445516"/>
+  </clipPath>
+ </defs>
+</svg></div>
+<figcaption>Source: FRED, Federal Reserve Bank of St. Louis, series TLCOMCONS.</figcaption>
 </figure></section>
-<section class="ind" aria-labelledby="hm"><span class="kicker">Method</span><h2 id="hm">Method notes</h2><ul class="notes"><li><strong>No API keys.</strong> EDGAR requires only a User-Agent header; FRED is read through the public <span class="mono">fredgraph.csv</span> endpoint; the vast.ai marketplace is public.</li><li><strong>Cash-flow XBRL values are year-to-date;</strong> quarterly figures are derived by differencing within the fiscal year.</li><li><strong>Companies differ in tagging</strong> (Amazon books capex under <span class="mono">PaymentsToAcquireProductiveAssets</span>); tags are tried in fallback order.</li><li><strong>Extraction keeps its evidence:</strong> the depreciation table stores the verbatim sentence and filing URL for every value, so nothing rests on the parser alone.</li><li><strong>Curated inputs are few and cited.</strong> AI revenue has no single official series, and private credit deals are not all in public filings; each curated row carries its source.</li></ul></section>
-<footer><p>Sources: SEC EDGAR (XBRL company facts; 10-K text), FRED (fredgraph.csv), vast.ai public marketplace.
-Curated inputs carry citations in <a href="https://github.com/allangiraf-hub/price-of-thinking-indicators/tree/main/data/curated">data/curated</a>.
-Typeset in the design of <a href="https://priceofthinking.com/">The Price of Thinking</a>. &copy; Allan Pedersen &middot; MIT licence.</p></footer>
-</div></main>
-</body></html>
+<section id="method" aria-labelledby="h-method"><h2 id="h-method">Method</h2>
+<ul><li><strong>No API keys.</strong> EDGAR requires only a User-Agent header; FRED is read through the public <code>fredgraph.csv</code> endpoint; the vast.ai marketplace is public.</li><li><strong>Cash-flow XBRL values are year-to-date;</strong> quarterly figures are derived by differencing within the fiscal year.</li><li><strong>Companies differ in tagging</strong> (Amazon books capex under <code>PaymentsToAcquireProductiveAssets</code>); tags are tried in fallback order.</li><li><strong>Extraction keeps its evidence:</strong> the depreciation table stores the verbatim sentence and filing URL for every value, so nothing rests on the parser alone.</li><li><strong>Curated inputs are few and cited.</strong> AI revenue has no single official series, and private credit deals are not all in public filings; each curated row carries its source.</li></ul>
+<p class="small">Curated inputs carry citations in <a href="https://github.com/allangiraf-hub/price-of-thinking-indicators/tree/main/data/curated">data/curated</a>. © Allan Pedersen, MIT licence.</p>
+</section>
+</div>
+</main>
+</body>
+</html>
